@@ -57,6 +57,18 @@ const top = (page: Page) => {
     </header>`;
 };
 
+/** Lo que Google lee para saber de qué va la web. Solo en la portada */
+const about = `<script type="application/ld+json">${JSON.stringify({
+    '@context': 'https://schema.org',
+    '@graph': [
+        { '@type': 'WebSite', name: 'Fastle', url: `${SITE}/`, inLanguage: 'es' },
+        {
+            '@type': 'SoftwareSourceCode', name: 'Fastle', url: `${SITE}/`, programmingLanguage: 'TypeScript', license: 'https://opensource.org/license/mit',
+            description: 'Componentes web para React, Vue, Angular, Svelte y HTML.', sameAs: ['https://www.npmjs.com/package/fastle-ui'],
+        },
+    ],
+})}</script>`;
+
 export function document(page: Page) {
     const title = page.path === '/' ? page.title : `${page.title} · Fastle`;
     const content = page.docs
@@ -76,6 +88,7 @@ export function document(page: Page) {
     <meta property="og:type" content="website">
     <meta property="og:locale" content="es_ES">
     <meta name="twitter:card" content="summary_large_image">
+    ${page.path === '/' ? about : ''}
     <link rel="icon" href="/brand/favicon.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="/brand/png/apple-touch-icon.png">
     <script>try { document.documentElement.dataset.theme = localStorage.getItem('fs-theme') || 'system'; document.documentElement.dataset.fw = localStorage.getItem('web-fw') || 'html' } catch {}</script>

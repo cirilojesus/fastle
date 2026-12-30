@@ -21,17 +21,19 @@ const routes: Route[] = [
         description: 'Librería de componentes web para React, Vue, Angular, Svelte o HTML: formularios, fechas, modales, tablas, gráficos y editores. También solo con clases CSS.',
         body: home,
     },
-    { path: '/galeria/', title: 'Galería', description: 'Todos los componentes de Fastle funcionando en una página.', body: gallery },
+    { path: '/galeria/', title: 'Galería', description: 'Todos los componentes de Fastle funcionando en una página: botones, formularios, fechas, tablas, gráficos, visores y editores.', body: gallery },
     ...GUIDES.map((guide): Route => ({
-        path: `/docs/${guide.slug ? `${guide.slug}/` : ''}`, title: guide.title, description: guide.summary.replaceAll('`', ''), docs: true,
+        path: `/docs/${guide.slug ? `${guide.slug}/` : ''}`, title: guide.slug ? guide.title : 'Documentación', docs: true,
+        description: `${guide.summary.replaceAll('`', '')} Guía de Fastle, la librería de componentes web para React, Vue, Angular, Svelte y HTML.`,
         body: (api) => head(guide.title, guide.summary) + guide.body(api),
     })),
     {
-        path: '/docs/componentes/', title: 'Componentes', description: `Los ${COMPONENTS.length} componentes de Fastle por categoría.`, docs: true,
+        path: '/docs/componentes/', title: 'Componentes para React, Vue, Angular y Svelte', description: `Botones, formularios, ventanas, tablas, gráficos, editores y más: los ${COMPONENTS.length} componentes de Fastle por categoría, con ejemplos.`, docs: true,
         body: () => head('Componentes', 'Elige uno para ver ejemplos, su código y sus opciones.') + componentIndex(),
     },
     ...COMPONENTS.map((component): Route => ({
-        path: `/docs/componentes/${component.slug}/`, title: `${component.name} (<${component.tags[0]}>)`, description: component.summary.replaceAll('`', ''), docs: true,
+        path: `/docs/componentes/${component.slug}/`, title: `${component.name} para React, Vue, Angular y Svelte`, docs: true,
+        description: `${component.summary.replaceAll('`', '')} Componente ${component.tags[0]} con ejemplos y código para React, Vue, Angular, Svelte, HTML y solo con CSS.`,
         body: (api) => componentPage(component, api),
     })),
     { path: '/privacidad/', title: 'Privacidad', description: 'Qué guarda esta web cuando envías un comentario.', body: privacyPage },
