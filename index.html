@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="es">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <script>
+            // Aplica el tema guardado antes de pintar, para que no parpadee
+            try { document.documentElement.dataset.theme = localStorage.getItem('fs-theme') || 'system' } catch {}
+        </script>
+        <link rel="stylesheet" href="/src/utils/variables.css">
+        <script type="module" blocking="render" src="/src/index.ts"></script>
+        <title>fastle</title>
+    </head>
+    <body class="fs-body">
+        <main class="container grid cols-1 gap-6 p-4">
+            <h1 class="text-lg md-text-xl animate-up">Componentes</h1>
+
+            <section class="flex flex-wrap items-center gap-3">
+                <fs-switch data-theme-switch>Modo oscuro</fs-switch>
+                <fs-button size="sm" variant="outline" onclick="fastle.setTheme('system')">Usar el del sistema</fs-button>
+                <fs-button size="sm" variant="outline" onclick="fastle.setColors({ primary: '#0F766E', secondary: '#F59E0B' })">Colores verdes</fs-button>
+                <fs-button size="sm" variant="outline" onclick="fastle.setColors({})">Colores originales</fs-button>
+            </section>
+
+            <section class="flex flex-wrap items-center gap-3">
+                <!-- data-modal: el id del modal que abre -->
+                <fs-button data-modal="html-modal">Modal del HTML</fs-button>
+                <button class="btn" onclick="fastle.showModal('html-modal')">El mismo con onclick</button>
+
+                <!-- Con un objeto, crea un modal que no está en el HTML -->
+                <fs-button variant="secondary" onclick="fastle.showModal({
+                    heading: '¿Borrar el archivo?',
+                    content: 'Este modal no existe en el HTML: se crea al abrirlo y se borra al cerrarlo.',
+                    size: 'sm',
+                    persistent: true,
+                    actions: [
+                        { label: 'Cancelar', variant: 'outline' },
+                        { label: 'Borrar', onClick: () => fastle.showToast('Archivo borrado', { variant: 'danger' }) },
+                    ],
+                })">Modal creado con JS</fs-button>
+
+                <fs-button variant="outline" onclick="fastle.showToast('Cambios guardados', { variant: 'success' })">Mostrar aviso</fs-button>
+                <fs-button size="lg">Grande</fs-button>
+                <fs-button disabled>Desactivado</fs-button>
+                <fs-button loading>Cargando</fs-button>
+            </section>
+            <button class="btn">ESTE ES UN BUTTON</button>
+            <div class="bg-1 color-2">
+                si
+            </div>
+
+            <section class="flex flex-wrap items-center gap-4">
+                <fs-badge size="sm">
+                    <span class="spinner spinner-sm"></span>
+                    Pequeño
+                </fs-badge>
+                <fs-badge variant="secondary">Secundario</fs-badge>
+                <fs-badge variant="success" dot>Activo</fs-badge>
+                <fs-badge variant="warning" dot>Pendiente</fs-badge>
+                <fs-badge variant="danger" size="lg">Error</fs-badge>
+            </section>
+
+            <section class="flex flex-wrap items-center gap-4">
+                <fs-spinner size="sm" speed="fast"></fs-spinner>
+                <fs-spinner></fs-spinner>
+                <fs-spinner size="lg" speed="slow" variant="secondary" label="Guardando"></fs-spinner>
+                <fs-switch checked variant="success">Notificaciones</fs-switch>
+                <fs-switch label-position="start">Texto antes</fs-switch>
+                <fs-switch checked disabled>Desactivado</fs-switch>
+            </section>
+
+            <!-- Clases .btn en elementos normales -->
+            <section class="flex flex-wrap items-center gap-3">
+                <button class="btn btn-secondary">btn-secondary</button>
+                <a class="btn btn-outline btn-sm" href="#">Enlace con btn-outline</a>
+            </section>
+
+            <!-- Las clases de cada componente, en etiquetas normales -->
+            <section class="flex flex-wrap items-center gap-3">
+                <span class="badge badge-success badge-dot">badge</span>
+                <span class="spinner spinner-sm" role="status" aria-label="Cargando"></span>
+                <button class="btn" disabled><span class="spinner"></span> btn con spinner</button>
+                <label class="switch">
+                    <input type="checkbox" role="switch" checked>
+                    <span class="switch-track"><span class="switch-thumb"></span></span>
+                    switch
+                </label>
+                <button class="btn btn-outline" data-modal="dialog-normal">modal con dialog</button>
+            </section>
+            <div class="card card-accent">
+                <div class="card-title">card</div>
+                Un div con las clases de fs-card.
+            </div>
+
+            <!-- Estilos de las partes internas con _parte -->
+            <section class="flex flex-wrap items-center gap-3">
+                <fs-button id="part-text" _text="color: '#ee3', fontsize: 33">Texto cambiado</fs-button>
+                <fs-button loading _box="background: '#0F766E', borderRadius: 999" _spinner="color: '#ee3'">Guardando</fs-button>
+                <fs-switch checked _track="background: '#EA580C'" _text="fontWeight: 700">Switch naranja</fs-switch>
+                <fs-badge _box="background: rgb(31, 32, 51)" _text="color: white">Badge oscuro</fs-badge>
+            </section>
+
+            <!-- 1 columna en móvil, 2 en tablet, 3 en escritorio -->
+            <section class="grid cols-1 md-cols-2 lg-cols-3 gap-4">
+                <fs-card><span slot="title">Normal</span>Pasa el ratón por encima.</fs-card>
+                <fs-card variant="elevated"><span slot="title">Elevated</span>Con sombra y sin borde.</fs-card>
+                <fs-card variant="accent" static><span slot="title">Accent y static</span>No se mueve.</fs-card>
+            </section>
+
+            <section class="grid gap-2">
+                <fs-collapse name="faq" heading="¿Qué es fastle?" open>Una librería de Web Components.</fs-collapse>
+                <fs-collapse name="faq" heading="¿Por qué se cierra el otro?" variant="accent">Porque comparten el mismo name.</fs-collapse>
+                <fs-collapse heading="Desactivado" disabled>No se puede abrir.</fs-collapse>
+            </section>
+
+            <!-- Collapse solo con etiquetas y clases. Con el mismo name, solo se abre uno -->
+            <section class="grid gap-2">
+                <details class="collapse" name="grupo" open>
+                    <summary class="collapse-title">Collapse sin componente</summary>
+                    <div class="collapse-content">Solo usa details, summary y clases.</div>
+                </details>
+                <details class="collapse collapse-accent" name="grupo">
+                    <summary class="collapse-title">Otro del mismo grupo</summary>
+                    <div class="collapse-content">Al abrir este se cierra el anterior.</div>
+                </details>
+                <details class="collapse" inert>
+                    <summary class="collapse-title">Desactivado</summary>
+                    <div class="collapse-content">No se puede abrir.</div>
+                </details>
+            </section>
+
+            <h2 class="text-lg">Formularios</h2>
+            <fs-form id="alta">
+                <form class="grid cols-1 md-cols-2 gap-4">
+                    <fs-input label="Nombre" name="nombre" rules="required" icon="user" float></fs-input>
+                    <fs-input label="Correo" name="email" rules="required|email" helper="No lo compartimos"></fs-input>
+                    <fs-input label="Contraseña" name="password" type="password" rules="required|minLength:8"></fs-input>
+                    <fs-select label="País" name="pais" searchable clearable>
+                        <fs-option value="es" group="Europa">España</fs-option>
+                        <fs-option value="fr" group="Europa">Francia</fs-option>
+                        <fs-option value="mx" group="América">México</fs-option>
+                    </fs-select>
+                    <fs-search-input label="Ciudad" name="ciudad" clearable>
+                        <fs-option value="mad">Madrid</fs-option>
+                        <fs-option value="mlg">Málaga</fs-option>
+                        <fs-option value="svq">Sevilla</fs-option>
+                    </fs-search-input>
+                    <fs-date-picker label="Fecha de entrega" name="entrega" min="today" clearable></fs-date-picker>
+                    <fs-slider label="Precio" name="precio" value="20,80" show-value="drag" show-min-max></fs-slider>
+                    <fs-radio-group label="Plan" name="plan" value="mensual">
+                        <fs-radio value="mensual">Mensual</fs-radio>
+                        <fs-radio value="anual">Anual</fs-radio>
+                    </fs-radio-group>
+                    <fs-checkbox name="terminos" rules="required">Acepto los términos</fs-checkbox>
+                    <fs-button type="submit">Crear cuenta</fs-button>
+                </form>
+            </fs-form>
+            <fs-rich-text-editor label="Descripción" name="descripcion" value="<p>Escribe con <b>formato</b>.</p>"></fs-rich-text-editor>
+
+            <!-- Los mismos campos solo con clases -->
+            <section class="grid cols-1 md-cols-2 gap-4">
+                <div class="field">
+                    <label class="field-label" for="campo">Campo sin componente</label>
+                    <div class="field-control"><input id="campo" placeholder="Escribe aquí"></div>
+                    <div class="field-msg">Solo clases</div>
+                </div>
+                <div class="flex flex-wrap items-center gap-4">
+                    <label class="checkbox checkbox-success"><input type="checkbox" checked><span class="checkbox-box"></span>checkbox</label>
+                    <label class="radio"><input type="radio" name="r" checked><span class="radio-control"></span>radio 1</label>
+                    <label class="radio radio-danger"><input type="radio" name="r"><span class="radio-control"></span>radio 2</label>
+                </div>
+            </section>
+
+            <h2 class="text-lg">Botones y menús</h2>
+            <section class="flex flex-wrap items-center gap-3">
+                <fs-button icon="plus" variant="subtle">Con icono</fs-button>
+                <fs-button variant="ghost" color-scheme="danger">Ghost</fs-button>
+                <fs-button feedback="¡Copiado!">Copiar</fs-button>
+                <button class="btn btn-danger btn-outline">btn btn-danger btn-outline</button>
+                <fs-hold-button color-scheme="danger" icon="trash">Mantén para borrar</fs-hold-button>
+                <fs-menu>
+                    <fs-button slot="trigger" variant="outline">Opciones</fs-button>
+                    <fs-menu-group label="Archivo">
+                        <fs-menu-item icon="edit">Editar</fs-menu-item>
+                        <fs-menu-item icon="share">Compartir<fs-menu-item slot="submenu">Por correo</fs-menu-item></fs-menu-item>
+                    </fs-menu-group>
+                    <fs-menu-divider></fs-menu-divider>
+                    <fs-menu-item icon="trash" color-scheme="danger">Borrar</fs-menu-item>
+                </fs-menu>
+                <fs-tooltip label="Se guarda cada 5 minutos"><fs-button variant="ghost">Pasa por aquí</fs-button></fs-tooltip>
+            </section>
+            <fs-slide-button text="Desliza para pagar" completed-text="¡Pagado!" color-scheme="success"></fs-slide-button>
+
+            <h2 class="text-lg">Avisos y carga</h2>
+            <section class="grid gap-3">
+                <fs-alert color-scheme="warning" heading="Atención">Tu plan caduca mañana.</fs-alert>
+                <div class="alert alert-danger"><div class="alert-text"><div class="alert-title">Solo con clases</div>class="alert alert-danger"</div></div>
+                <fs-progress value="40" text color-scheme="success"></fs-progress>
+                <div class="progress progress-danger" style="--p:.6"><div class="progress-fill"></div></div>
+                <fs-skeleton lines="3"></fs-skeleton>
+                <div class="flex flex-wrap gap-3">
+                    <fs-button variant="outline" onclick="fastle.showAlert('Guardado', 'success')">showAlert</fs-button>
+                    <fs-button variant="outline" onclick="fastle.showSpinner({ message: 'Conectando…', duration: 2000 })">showSpinner</fs-button>
+                </div>
+            </section>
+
+            <h2 class="text-lg">Contenido</h2>
+            <fs-breadcrumbs>
+                <fs-breadcrumb-item href="#">Inicio</fs-breadcrumb-item>
+                <fs-breadcrumb-item href="#">Productos</fs-breadcrumb-item>
+                <fs-breadcrumb-item>Zapatillas</fs-breadcrumb-item>
+            </fs-breadcrumbs>
+            <fs-accordion default-index="0">
+                <fs-accordion-item heading="Envíos">Llega en 24-48 h.</fs-accordion-item>
+                <fs-accordion-item heading="Devoluciones">Tienes 30 días.</fs-accordion-item>
+            </fs-accordion>
+            <fs-read-more number-of-lines="2">Un texto largo que se recorta a dos líneas. Al pulsar el botón se ve entero y al volver a pulsar se recorta otra vez. Sirve para descripciones, comentarios y cualquier texto que no quieras enseñar completo desde el principio, sobre todo en el móvil, donde hay poco sitio y cada línea cuenta. Si el texto cabe, el botón no aparece.</fs-read-more>
+            <fs-stagger preset="fadeLeft" stagger-delay="60" class="grid cols-1 md-cols-2 gap-4">
+                <fs-card><h3 slot="header">Plan Pro</h3>Con cabecera y pie.<fs-button slot="footer" size="sm">Elegir</fs-button></fs-card>
+                <fs-card variant="filled">Entran una detrás de otra.</fs-card>
+            </fs-stagger>
+            <fs-carousel loop id="carrusel"></fs-carousel>
+            <fs-image-viewer id="visor" style="height:240px"></fs-image-viewer>
+
+            <h2 class="text-lg">Datos</h2>
+            <section class="grid cols-1 md-cols-2 gap-4">
+                <fs-chart type="line" labels="Ene, Feb, Mar, Abr" data="[10, 40, 25, 60]"></fs-chart>
+                <fs-chart type="donut" labels="Web, Tienda, App" data="[50, 30, 20]"></fs-chart>
+            </section>
+            <fs-filter id="filtro" show-chips></fs-filter>
+            <fs-table id="tabla" striped selectable page-size="3"></fs-table>
+            <fs-async-list id="lista" height="180"></fs-async-list>
+
+            <h2 class="text-lg">Editores y visores</h2>
+            <section class="flex flex-wrap items-center gap-3">
+                <fs-button id="abrir-visor" variant="outline">Visor de imágenes</fs-button>
+                <fs-button id="abrir-editor" variant="outline">Editor de imágenes</fs-button>
+                <label class="btn btn-outline">Abrir un PDF<input type="file" accept="application/pdf" id="pdf" hidden></label>
+            </section>
+        </main>
+
+        <!-- Los componentes con listas reciben sus datos por propiedades -->
+        <script type="module">
+            import { filterData } from '/src/index.ts';
+
+            const image = (text, color) => 'data:image/svg+xml,' + encodeURIComponent(
+                `<svg xmlns="http://www.w3.org/2000/svg" width="900" height="450"><rect width="100%" height="100%" fill="${color}"/><text x="50%" y="50%" fill="white" font-size="60" font-family="sans-serif" text-anchor="middle">${text}</text></svg>`);
+            const images = [image('Uno', '#4F46E5'), image('Dos', '#EC4899'), image('Tres', '#16A34A')];
+            const append = (parent) => parent.append(...images.map((src, i) => Object.assign(new Image(), { src, alt: `Imagen ${i + 1}` })));
+            append(carrusel);
+            append(visor);
+
+            const pedidos = [
+                { id: 1, cliente: 'Lucía', estado: 'Pagado', total: 120 },
+                { id: 2, cliente: 'Álvaro', estado: 'Pendiente', total: 45 },
+                { id: 3, cliente: 'Marta', estado: 'Pagado', total: 230 },
+                { id: 4, cliente: 'Bruno', estado: 'Pendiente', total: 80 },
+            ];
+            tabla.columns = [
+                { key: 'cliente', title: 'Cliente', sortable: true },
+                { key: 'estado', title: 'Estado' },
+                { key: 'total', title: 'Total', align: 'right', sortable: true, format: (v) => `${v} €` },
+            ];
+            tabla.data = pedidos;
+            filtro.fields = [
+                { name: 'cliente', placeholder: 'Buscar…' },
+                { name: 'estado', type: 'select', label: 'Estado', options: ['Pagado', 'Pendiente'].map((v) => ({ value: v, label: v })) },
+            ];
+            filtro.addEventListener('change', (e) => { tabla.data = filterData(pedidos, e.detail.values, filtro.fields); });
+
+            lista.renderItem = (item) => item;
+            lista.fetch = async ({ page, pageSize }) => {
+                await new Promise((done) => setTimeout(done, 300));
+                return page > 3 ? [] : Array.from({ length: pageSize }, (_, i) => `Elemento ${(page - 1) * pageSize + i + 1}`);
+            };
+
+            alta.addEventListener('fs-submit', (e) => fastle.showAlert(`Bienvenido, ${e.detail.values.nombre}`, 'success'));
+            document.getElementById('abrir-visor').onclick = () => fastle.openImageViewer(images);
+            document.getElementById('abrir-editor').onclick = () => fastle.openImageEditor(images[0]);
+            pdf.onchange = () => { fastle.openPDFViewer(URL.createObjectURL(pdf.files[0])); pdf.value = ''; };
+        </script>
+
+        <fs-modal id="html-modal" heading="Hola" size="lg">
+            <p>Ciérrame con la X, con Escape o haciendo clic fuera.</p>
+            <fs-button slot="actions" data-modal-close>Entendido</fs-button>
+        </fs-modal>
+        <dialog class="modal modal-sm" id="dialog-normal" aria-labelledby="dialog-title">
+            <div class="modal-panel">
+                <div class="modal-header"><span class="modal-title" id="dialog-title">Dialog normal</span></div>
+                <div class="modal-body">Usa las clases de fs-modal, sin el componente.</div>
+                <div class="modal-footer"><button class="btn" data-modal-close>Entendido</button></div>
+            </div>
+        </dialog>
+        <fs-toast position="top-right" duration="2500"></fs-toast>
+    </body>
+</html>

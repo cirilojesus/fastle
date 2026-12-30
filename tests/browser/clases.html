@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><title>fastle: solo con clases</title>
+<link rel="stylesheet" href="../../dist/fastle.css"><script src="../../dist/fastle.js" defer></script></head>
+<body class="fs-body">
+<button id="open" class="btn btn-danger" popovertarget="m">Borrar</button>
+<div class="modal" popover id="m" role="dialog" aria-label="Borrar"><div class="modal-panel"><div class="modal-header"><span class="modal-title">Borrar</span></div>
+  <div class="modal-body"><button class="btn" id="si" value="si" popovertarget="m">Sí</button></div></div></div>
+<div class="table-wrap"><table class="table" id="t"><thead><tr><th aria-sort="none" data-sort="n"><button class="table-sort">N</button></th></tr></thead>
+  <tbody><tr data-n="10"><td>10</td></tr><tr data-n="9"><td>9</td></tr><tr data-n="100"><td>100</td></tr></tbody></table></div>
+<form id="f"><div class="field"><label class="field-label" for="c">Clave</label><div class="field-control"><input id="c" name="c" type="password" required></div></div></form>
+<script type="module">
+const results = [];
+const check = (name, ok, extra = '') => results.push({ name, ok: !!ok, extra: String(extra) });
+const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+const $ = (id) => document.getElementById(id);
+await wait(50);
+check('fastle.js deja window.fastle', typeof fastle.showAlert === 'function');
+check('btn-danger lleva el color del tema', getComputedStyle($('open')).backgroundColor === 'rgb(239, 68, 68)', getComputedStyle($('open')).backgroundColor);
+let closed;
+$('m').addEventListener('close', () => { closed = true; });
+$('open').click(); await wait(50);
+check('modal: popovertarget lo abre', $('m').matches(':popover-open'));
+$('si').click(); await wait(500);
+check('modal: se cierra y lanza close', closed && !$('m').matches(':popover-open'));
+document.querySelector('.table-sort').click(); await wait(50);
+const cells = () => [...document.querySelectorAll('#t tbody td')].map((td) => td.textContent).join();
+check('tabla: data-sort ordena los números como números', cells() === '9,10,100', cells());
+const alert = fastle.showAlert('Guardado', 'success'); await wait(50);
+check('showAlert se ve', document.body.textContent.includes('Guardado'));
+fastle.hideAlert();
+fastle.setTheme('dark');
+check('setTheme pone el modo oscuro', document.documentElement.dataset.theme === 'dark' && fastle.isDark());
+fastle.setTheme('light');
+check('el formulario no es válido sin su campo', !$('f').checkValidity());
+const box = document.createElement('div'); document.body.append(box); box.innerHTML = fastle.iconSvg('check', 20);
+check('iconSvg dibuja el icono', box.querySelector('svg path').getTotalLength() > 5);
+const out = document.createElement('pre'); out.id = 'out'; out.textContent = JSON.stringify(results); document.body.append(out);
+</script></body></html>

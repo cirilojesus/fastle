@@ -1,0 +1,30 @@
+# Dependencias
+node_modules/
+
+# Lo que se genera: npm run generate (dist) y npm run web:build (website/dist)
+dist/
+
+# Paquetes de npm pack
+*.tgz
+
+# Firebase
+.firebase/
+firebase-debug*.log
+firestore-debug*.log
+
+# Claves y configuración de cada ordenador
+.env*
+!.env.example
+.npmrc
+.claude/settings.local.json
+
+# Registros y temporales
+*.log
+.vite/
+*.tsbuildinfo
+coverage/
+
+# Sistema y editores
+.DS_Store
+.idea/
+.vscode/

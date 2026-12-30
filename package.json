@@ -1,0 +1,147 @@
+{
+  "name": "fastle",
+  "version": "0.1.0",
+  "description": "Componentes web para React, Vue, Angular, Svelte o HTML, y las mismas piezas solo con clases CSS. / Web components for any framework, or just CSS classes.",
+  "type": "module",
+  "license": "MIT",
+  "author": "JESUS RUIZ",
+  "homepage": "https://fastle-ui.web.app",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/cirilojesus/fastle.git"
+  },
+  "bugs": {
+    "url": "https://github.com/cirilojesus/fastle/issues"
+  },
+  "keywords": [
+    "web-components",
+    "custom-elements",
+    "ui",
+    "components",
+    "component-library",
+    "design-system",
+    "theme",
+    "dark-mode",
+    "forms",
+    "react",
+    "vue",
+    "angular",
+    "svelte",
+    "fastle",
+    "date-picker",
+    "select",
+    "table",
+    "chart",
+    "modal",
+    "rich-text-editor",
+    "image-editor",
+    "pdf-viewer"
+  ],
+  "files": [
+    "dist",
+    "CHANGELOG.md"
+  ],
+  "main": "./dist/core/index.js",
+  "types": "./dist/core/index.d.ts",
+  "unpkg": "./dist/fastle.js",
+  "jsdelivr": "./dist/fastle.js",
+  "exports": {
+    ".": {
+      "types": "./dist/core/index.d.ts",
+      "default": "./dist/core/index.js"
+    },
+    "./fastle.css": "./dist/fastle.css",
+    "./fastle.js": {
+      "types": "./dist/core/classes/bundle.d.ts",
+      "default": "./dist/core/classes/bundle.js"
+    },
+    "./auto": {
+      "types": "./dist/core/auto.d.ts",
+      "default": "./dist/core/auto.js"
+    },
+    "./variables.css": "./dist/variables.css",
+    "./icons.css": "./dist/icons.css",
+    "./react": "./dist/frameworks/react/index.ts",
+    "./vue": "./dist/frameworks/vue/index.ts",
+    "./angular": {
+      "types": "./dist/frameworks/angular/index.d.ts",
+      "default": "./dist/frameworks/angular/index.js"
+    },
+    "./svelte": {
+      "svelte": "./dist/frameworks/svelte/index.ts",
+      "default": "./dist/frameworks/svelte/index.ts"
+    },
+    "./package.json": "./package.json",
+    "./*": {
+      "types": "./dist/core/*.d.ts",
+      "default": "./dist/core/*.js"
+    }
+  },
+  "scripts": {
+    "dev": "vite --port 5180 --strictPort --open",
+    "web": "vite website",
+    "web:build": "vite build website",
+    "generate": "node scripts/generate.mjs",
+    "test": "npm run generate && node --test \"tests/*.test.js\"",
+    "test:browser": "node scripts/test-browser.mjs",
+    "test:rules": "node scripts/test-rules.mjs",
+    "prepack": "npm test"
+  },
+  "dependencies": {
+    "youricons": "^0.2.0"
+  },
+  "devDependencies": {
+    "@angular/compiler": "^22.3.4",
+    "@angular/compiler-cli": "^22.3.4",
+    "@angular/core": "^22.3.4",
+    "acorn": "^8.19.2",
+    "happy-dom": "^21.0.4",
+    "parse5": "^8.1.1",
+    "pdfjs-dist": "^6.5.438",
+    "shiki": "^4.8.3",
+    "typescript": "^6.0.3",
+    "vite": "^8.4.5",
+    "youricons-css": "^0.2.0"
+  },
+  "sideEffects": [
+    "./dist/core/**/*",
+    "./dist/frameworks/*/translate.ts",
+    "./dist/frameworks/angular/translate.js",
+    "*.css",
+    "./dist/fastle.js",
+    "./dist/fastle/*",
+    "./src/*",
+    "./src/utils/*",
+    "./src/classes/*",
+    "./src/frameworks/*/translate.ts",
+    "./website/**/*"
+  ],
+  "peerDependencies": {
+    "@angular/core": ">=19",
+    "pdfjs-dist": ">=4",
+    "react": ">=18",
+    "svelte": ">=5.7",
+    "vue": ">=3.3",
+    "youricons-css": ">=0.2"
+  },
+  "peerDependenciesMeta": {
+    "@angular/core": {
+      "optional": true
+    },
+    "react": {
+      "optional": true
+    },
+    "svelte": {
+      "optional": true
+    },
+    "vue": {
+      "optional": true
+    },
+    "pdfjs-dist": {
+      "optional": true
+    },
+    "youricons-css": {
+      "optional": true
+    }
+  }
+}

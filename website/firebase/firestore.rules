@@ -1,0 +1,47 @@
+rules_version = '2';
+
+// Base de datos compartida por las webs de Fastle y easynat: solo guarda comentarios.
+// Estas reglas valen para toda la base. Se cambian y se suben SOLO desde aquí.
+//
+// - Cualquiera puede enviar un comentario, sin cuenta ni sesión.
+// - Solo los lee, los marca y los borra la cuenta de admin (su uid, abajo), desde /admin/.
+// - Contra el spam: como mucho 300 comentarios al día entre las dos webs. Cada uno se llama «día-número» y sube a la vez
+//   el contador limits/{día}, así que no se pueden guardar varios contando uno solo.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function admin() { return request.auth != null && request.auth.uid == 'oz0ZMfHtx8e8CrJmvuyYOnvoVH63'; }
+    // Días desde 1970, en UTC
+    function today() { return string(request.time.toMillis() / 86400000); }
+
+    match /comments/{id} {
+      function counter() { return getAfter(/databases/$(database)/documents/limits/$(today())).data; }
+
+      allow read, delete: if admin();
+      allow update: if admin()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['read'])
+        && request.resource.data.read is bool;
+      allow create: if request.resource.data.keys().hasOnly(['site', 'type', 'text', 'contact', 'page', 'createdAt'])
+        && request.resource.data.createdAt == request.time
+        && request.resource.data.site in ['fastle', 'easynat']
+        && request.resource.data.type in ['idea', 'error', 'duda', 'otro']
+        && request.resource.data.text is string && request.resource.data.text.size() >= 5 && request.resource.data.text.size() <= 2000
+        && request.resource.data.contact is string && request.resource.data.contact.size() <= 120
+        && request.resource.data.page is string && request.resource.data.page.size() <= 200
+        && counter().at == request.time
+        && id == today() + '-' + string(counter().n);
+    }
+
+    // { at: último envío, n: cuántos van hoy }
+    match /limits/{day} {
+      function valid() {
+        return day == today() && request.resource.data.keys().hasOnly(['at', 'n'])
+          && request.resource.data.at == request.time && request.resource.data.n is int
+          // Sin su comentario no sube: si no, cualquiera gastaría el límite del día sin dejar rastro
+          && existsAfter(/databases/$(database)/documents/comments/$(day + '-' + string(request.resource.data.n)));
+      }
+      allow get: if true;
+      allow create: if valid() && request.resource.data.n == 1;
+      allow update: if valid() && request.resource.data.n == resource.data.n + 1 && request.resource.data.n <= 300;
+    }
+  }
+}

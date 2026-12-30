@@ -1,0 +1,219 @@
+/* Todo Fastle va en capas: el CSS de tu página, sin capa, siempre gana. Si tienes un reset (* { padding: 0 }), ponlo en
+   @layer reset { … } para que no borre los espacios de los componentes. */
+@layer reset, fs.base, fs.components, fs.utilities;
+@layer fs.base {
+:root {
+
+    /* Colores: -100 es el normal. Cambia solo ese: -50 (suave) y -200 (oscuro) se calculan abajo */
+    --fs-primary-100: #4F46E5;
+    --fs-secondary-100: #EC4899;
+    --fs-success-100: #16A34A;
+    --fs-warning-100: #F59E0B;
+    --fs-danger-100: #EF4444;
+    --fs-info-100: #4AC4E3;
+    --fs-white-100: #FFFFFF;
+    --fs-black-100: #0F0F0F;
+
+    /* Grises: se invierten en modo oscuro */
+    --fs-light-100: light-dark(#E2E2E2, #2C2C35);
+    --fs-muted-100: light-dark(#C7C7C7, #4A4A55);
+    --fs-silver-100: light-dark(#A0A0A0, #8B8B95);
+    --fs-gray-100: light-dark(#4F4F4F, #B4B4BD);
+    --fs-dark-100: light-dark(#282828, #E4E4E9);
+
+    /* Más colores: también valen en color-scheme y en las clases (btn-teal, bg-orange-50) */
+    --fs-blue-100: #2563EB;
+    --fs-indigo-100: #6366F1;
+    --fs-purple-100: #9333EA;
+    --fs-pink-100: #DB2777;
+    --fs-red-100: #DC2626;
+    --fs-orange-100: #EA580C;
+    --fs-yellow-100: #FACC15;
+    --fs-green-100: #15803D;
+    --fs-teal-100: #0D9488;
+    --fs-cyan-100: #0891B2;
+    --fs-brown-100: #92400E;
+
+    /* Superficies y texto */
+    --fs-surface: light-dark(#FFFFFF, #1E1F2E);
+    --fs-surface-50: light-dark(#F4F4F7, #282A3B);
+    --fs-background: light-dark(#F5F5FA, #12131C);
+    --fs-text: light-dark(#1F2033, #ECECF4);
+    --fs-text-muted: light-dark(#5C5E73, #A9ABC0);
+    --fs-text-subtle: light-dark(#85879C, #85879C);
+    --fs-border: light-dark(#DCDDE8, #3A3C52);
+    /* Texto encima de un color */
+    --fs-contrast: #FFFFFF;
+    /* El de cada color, si no es --fs-contrast */
+    --fs-warning-on: var(--fs-black-100);
+    --fs-yellow-on: var(--fs-black-100);
+    --fs-white-on: var(--fs-black-100);
+    --fs-light-on: var(--fs-text);
+    --fs-muted-on: var(--fs-text);
+    --fs-silver-on: var(--fs-text);
+    --fs-gray-on: var(--fs-background);
+    --fs-dark-on: var(--fs-background);
+
+    --fs-font: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --fs-radius: 8px;
+    --fs-radius-full: 999px;
+    /* Cada paso de las clases: p-3 son 3 × --fs-space y rounded-3 son 3 × --fs-radius-step */
+    --fs-space: 4px;
+    --fs-radius-step: 4px;
+    --fs-shadow: 0 4px 16px light-dark(rgb(31 32 51 / 12%), rgb(0 0 0 / 45%));
+    --fs-shadow-1: 0 1px 2px light-dark(rgb(0 0 0 / 12%), rgb(0 0 0 / 24%));
+    --fs-shadow-2: 0 2px 4px light-dark(rgb(0 0 0 / 16%), rgb(0 0 0 / 32%));
+    --fs-shadow-3: 0 4px 6px light-dark(rgb(0 0 0 / 20%), rgb(0 0 0 / 40%));
+    --fs-shadow-4: 0 6px 10px light-dark(rgb(0 0 0 / 24%), rgb(0 0 0 / 48%));
+    --fs-shadow-5: 0 8px 14px light-dark(rgb(0 0 0 / 28%), rgb(0 0 0 / 56%));
+    --fs-shadow-6: 0 12px 18px light-dark(rgb(0 0 0 / 32%), rgb(0 0 0 / 60%));
+    --fs-speed: 250ms;
+    --fs-duration: 150ms;
+
+    --fs-primary-50: color-mix(in srgb, var(--fs-primary-100) 40%, transparent);
+    --fs-primary-200: color-mix(in srgb, var(--fs-primary-100) 86%, black);
+    --fs-secondary-50: color-mix(in srgb, var(--fs-secondary-100) 40%, transparent);
+    --fs-secondary-200: color-mix(in srgb, var(--fs-secondary-100) 86%, black);
+    --fs-success-50: color-mix(in srgb, var(--fs-success-100) 12%, transparent);
+    --fs-success-200: color-mix(in srgb, var(--fs-success-100) 86%, black);
+    --fs-warning-50: color-mix(in srgb, var(--fs-warning-100) 40%, transparent);
+    --fs-warning-200: color-mix(in srgb, var(--fs-warning-100) 86%, black);
+    --fs-danger-50: color-mix(in srgb, var(--fs-danger-100) 12%, transparent);
+    --fs-danger-200: color-mix(in srgb, var(--fs-danger-100) 86%, black);
+    --fs-info-50: color-mix(in srgb, var(--fs-info-100) 40%, transparent);
+    --fs-info-200: color-mix(in srgb, var(--fs-info-100) 86%, black);
+    --fs-white-50: color-mix(in srgb, var(--fs-white-100) 40%, transparent);
+    --fs-white-200: color-mix(in srgb, var(--fs-white-100) 86%, black);
+    --fs-black-50: color-mix(in srgb, var(--fs-black-100) 40%, transparent);
+    --fs-black-200: color-mix(in srgb, var(--fs-black-100) 86%, black);
+    --fs-light-50: color-mix(in srgb, var(--fs-light-100) 40%, transparent);
+    --fs-light-200: color-mix(in srgb, var(--fs-light-100) 86%, var(--fs-text));
+    --fs-muted-50: color-mix(in srgb, var(--fs-muted-100) 40%, transparent);
+    --fs-muted-200: color-mix(in srgb, var(--fs-muted-100) 86%, var(--fs-text));
+    --fs-silver-50: color-mix(in srgb, var(--fs-silver-100) 40%, transparent);
+    --fs-silver-200: color-mix(in srgb, var(--fs-silver-100) 86%, var(--fs-text));
+    --fs-gray-50: color-mix(in srgb, var(--fs-gray-100) 40%, transparent);
+    --fs-gray-200: color-mix(in srgb, var(--fs-gray-100) 86%, var(--fs-text));
+    --fs-dark-50: color-mix(in srgb, var(--fs-dark-100) 40%, transparent);
+    --fs-dark-200: color-mix(in srgb, var(--fs-dark-100) 86%, var(--fs-text));
+    --fs-blue-50: color-mix(in srgb, var(--fs-blue-100) 40%, transparent);
+    --fs-blue-200: color-mix(in srgb, var(--fs-blue-100) 86%, black);
+    --fs-indigo-50: color-mix(in srgb, var(--fs-indigo-100) 40%, transparent);
+    --fs-indigo-200: color-mix(in srgb, var(--fs-indigo-100) 86%, black);
+    --fs-purple-50: color-mix(in srgb, var(--fs-purple-100) 40%, transparent);
+    --fs-purple-200: color-mix(in srgb, var(--fs-purple-100) 86%, black);
+    --fs-pink-50: color-mix(in srgb, var(--fs-pink-100) 40%, transparent);
+    --fs-pink-200: color-mix(in srgb, var(--fs-pink-100) 86%, black);
+    --fs-red-50: color-mix(in srgb, var(--fs-red-100) 40%, transparent);
+    --fs-red-200: color-mix(in srgb, var(--fs-red-100) 86%, black);
+    --fs-orange-50: color-mix(in srgb, var(--fs-orange-100) 40%, transparent);
+    --fs-orange-200: color-mix(in srgb, var(--fs-orange-100) 86%, black);
+    --fs-yellow-50: color-mix(in srgb, var(--fs-yellow-100) 40%, transparent);
+    --fs-yellow-200: color-mix(in srgb, var(--fs-yellow-100) 86%, black);
+    --fs-green-50: color-mix(in srgb, var(--fs-green-100) 40%, transparent);
+    --fs-green-200: color-mix(in srgb, var(--fs-green-100) 86%, black);
+    --fs-teal-50: color-mix(in srgb, var(--fs-teal-100) 40%, transparent);
+    --fs-teal-200: color-mix(in srgb, var(--fs-teal-100) 86%, black);
+    --fs-cyan-50: color-mix(in srgb, var(--fs-cyan-100) 40%, transparent);
+    --fs-cyan-200: color-mix(in srgb, var(--fs-cyan-100) 86%, black);
+    --fs-brown-50: color-mix(in srgb, var(--fs-brown-100) 40%, transparent);
+    --fs-brown-200: color-mix(in srgb, var(--fs-brown-100) 86%, black);
+}
+
+/* light-dark(claro, oscuro) elige según color-scheme. Con <body class="fs-body"> la página sigue al sistema;
+   sin él, Fastle usa el modo que tenga tu página. setTheme() pone data-theme y manda sobre los dos */
+:where(:root:has(> body.fs-body)), :root[data-theme="system"] { color-scheme: light dark; }
+
+/* Mientras carga el JavaScript, un componente aún no existe: su texto saldría suelto y sin estilo, y al llegar
+   movería lo de debajo. Aquí se esconde y se le guarda un sitio de su tamaño. Si el JavaScript no llega, a los 4 s se ve su texto. */
+:is(fs-avatar, fs-avatar-group, fs-color-picker, fs-file-upload, fs-tabs, fs-tree, fs-accordion-item, fs-alert, fs-async-list, fs-badge, fs-breadcrumb-item, fs-breadcrumbs, fs-button, fs-carousel, fs-chart, fs-checkbox, fs-collapse, fs-date-picker, fs-filter, fs-filter-chips, fs-hold-button, fs-icon, fs-image-editor, fs-image-viewer, fs-input, fs-menu, fs-menu-divider, fs-menu-group, fs-menu-item, fs-option, fs-pdf-viewer, fs-progress, fs-radio, fs-radio-group, fs-read-more, fs-rich-text-editor, fs-search-input, fs-select, fs-skeleton, fs-slide-button, fs-slider, fs-spinner, fs-switch, fs-table, fs-toast):not(:defined) { visibility: hidden; animation: fs-late 0s 4s forwards; }
+@keyframes fs-late { to { visibility: visible; } }
+:is(fs-modal, fs-toast, fs-option, fs-tree-item, fs-tab, fs-menu-item, fs-menu-divider, fs-menu-group):not(:defined), fs-menu:not(:defined) > :not([slot="trigger"]), fs-alert[toast]:not(:defined) { display: none; }
+
+/* Botones */
+:is(fs-button, fs-hold-button):not(:defined) { --f: 14px; --p: 10px; --g: 22px; display: inline-flex; justify-content: center; box-sizing: border-box; padding: var(--p); border: 1px solid transparent; min-height: calc(var(--f) * 1.25 + var(--p) * 2 + 2px); font: 600 var(--f) / 1.25 var(--fs-font); white-space: nowrap; vertical-align: middle; }
+:is(fs-button, fs-hold-button)[size="sm"]:not(:defined) { --f: 12px; --p: 6px; --g: 18px; }
+:is(fs-button, fs-hold-button)[size="lg"]:not(:defined) { --f: 16px; --p: 14px; --g: 26px; }
+:is(fs-button, fs-hold-button)[size="xl"]:not(:defined) { --f: 18px; --p: 18px; --g: 30px; }
+:is(fs-button, fs-hold-button):is([icon], [icon-right]):not(:defined) { padding-inline-start: calc(var(--p) + var(--g)); }
+fs-button:is([block], [full]):not(:defined) { display: flex; }
+:is(fs-tabs, fs-tree, fs-file-upload, fs-slide-button, fs-progress, fs-skeleton, fs-slider, fs-chart, fs-async-list, fs-table, fs-carousel, fs-breadcrumbs, fs-filter, fs-filter-chips, fs-image-viewer, fs-image-editor, fs-pdf-viewer, fs-rich-text-editor, fs-card, fs-form, fs-stagger, fs-accordion, fs-accordion-item, fs-collapse, fs-read-more, fs-label, fs-alert, fs-radio-group):not(:defined) { display: block; }
+fs-avatar:not(:defined) { display: inline-block; width: 40px; height: 40px; }
+fs-file-upload:not(:defined) { min-height: 132px; }
+fs-tabs:not(:defined) { min-height: 38px; }
+fs-slide-button:not(:defined) { min-height: 56px; min-height: attr(height px, 56px); }
+
+/* Campos: la caja, más su etiqueta y su ayuda */
+:is(fs-input, fs-select, fs-search-input, fs-date-picker, fs-color-picker):not(:defined) { --f: 14px; --h: 40px; --l: 0px; --m: 0px; display: block; box-sizing: border-box; height: calc(var(--h) + var(--l) + var(--m)); min-width: min(180px, 100%); overflow: hidden; }
+:is(fs-input, fs-select, fs-search-input, fs-date-picker, fs-color-picker)[size="sm"]:not(:defined) { --f: 12px; --h: 32px; }
+:is(fs-input, fs-select, fs-search-input, fs-date-picker, fs-color-picker)[size="lg"]:not(:defined) { --f: 16px; --h: 48px; }
+:is(fs-input, fs-select, fs-search-input, fs-date-picker, fs-color-picker)[size="xl"]:not(:defined) { --f: 18px; --h: 56px; }
+:is(fs-input, fs-select, fs-search-input, fs-date-picker, fs-color-picker)[label]:not(:defined) { --l: calc(var(--f) * 1.3 + 4px); }
+:is(fs-input, fs-select, fs-search-input, fs-date-picker, fs-color-picker)[float]:not(:defined) { --l: calc(var(--f) * .65); }
+:is(fs-input, fs-select, fs-search-input, fs-date-picker, fs-color-picker):is([helper], [error]:not([error=""])):not(:defined) { --m: 22px; }
+fs-input[multiline]:not(:defined) { --h: 77px; }
+
+/* Casillas y opciones */
+:is(fs-checkbox, fs-radio, fs-switch):not(:defined) { --f: 14px; --h: 22px; --w: 22px; display: inline-flex; align-items: center; box-sizing: border-box; height: var(--h); padding-inline-start: calc(var(--w) + 8px); font-size: var(--f); white-space: nowrap; vertical-align: middle; }
+:is(fs-checkbox, fs-radio)[size="sm"]:not(:defined) { --f: 12px; --h: 18px; --w: 18px; }
+:is(fs-checkbox, fs-radio)[size="lg"]:not(:defined) { --f: 16px; --h: 26px; --w: 26px; }
+:is(fs-checkbox, fs-radio)[size="xl"]:not(:defined) { --f: 18px; --h: 30px; --w: 30px; }
+fs-switch:not(:defined) { --h: 24px; --w: 40px; }
+fs-switch[size="sm"]:not(:defined) { --f: 12px; --h: 20px; --w: 34px; }
+fs-switch[size="lg"]:not(:defined) { --f: 16px; --h: 28px; --w: 48px; }
+fs-switch[size="xl"]:not(:defined) { --f: 18px; --h: 32px; --w: 54px; }
+fs-radio-group:not(:defined) { display: grid; justify-items: start; gap: 8px; }
+fs-radio-group[label]:not(:defined) { padding-top: 26px; }
+fs-radio-group:is([helper], [error]):not(:defined) { padding-bottom: 26px; }
+fs-slider:not(:defined) { min-height: 32px; }
+fs-slider[label]:not(:defined) { min-height: 54px; }
+fs-slider[marks]:not(:defined) { min-height: 72px; }
+
+/* Lo pequeño */
+fs-badge:not(:defined) { display: inline-flex; align-items: center; box-sizing: border-box; height: 22px; padding: 0 8px; font-size: 12px; font-weight: 600; }
+fs-badge[size="lg"]:not(:defined) { height: 28px; padding: 0 12px; font-size: 14px; }
+fs-spinner:not(:defined), fs-icon:not(:defined) { --s: 1em; display: inline-block; width: var(--s); height: var(--s); }
+fs-icon[size]:not(:defined) { width: attr(size px, 1em); height: attr(size px, 1em); }
+fs-spinner:not(:defined) { --s: 24px; }
+fs-spinner[size="sm"]:not(:defined) { --s: 16px; }
+fs-spinner[size="lg"]:not(:defined) { --s: 36px; }
+fs-spinner[size="xl"]:not(:defined) { --s: 48px; }
+fs-progress:not(:defined) { height: 8px; }
+fs-progress[value]:not(:defined) { height: 18px; }
+fs-progress[size="sm"]:not(:defined) { height: 16px; }
+fs-progress[size="lg"]:not(:defined) { height: 24px; }
+fs-skeleton:not(:defined) { min-height: attr(height px, 18px); }
+fs-skeleton[circle]:not(:defined) { min-height: attr(width px, 48px); }
+fs-breadcrumbs:not(:defined) { min-height: 22px; }
+fs-breadcrumbs[variant="chips"]:not(:defined) { min-height: 26px; }
+fs-breadcrumbs[variant="arrows"]:not(:defined) { min-height: 34px; }
+fs-breadcrumb-item:not(:defined) { display: none; }
+:is(fs-tooltip, fs-menu):not(:defined) { display: inline-block; vertical-align: middle; }
+fs-label:not(:defined) { font-size: 14px; line-height: 1.3; }
+
+/* Lo que se abre y las cajas */
+fs-alert:not(:defined) { box-sizing: border-box; min-height: 46px; padding: 12px; font-size: 14px; }
+fs-alert[heading]:not(:defined) { padding-top: 35px; }
+:is(fs-collapse, fs-accordion-item):not(:defined) { height: 58px; overflow: hidden; }
+fs-collapse[open]:not(:defined) { height: auto; padding: 58px 16px 16px; }
+fs-card:not(:defined) { box-sizing: border-box; padding: 16px; border: 1px solid var(--fs-card-border, var(--fs-border)); border-radius: 16px; background: var(--fs-card-bg, var(--fs-surface)); }
+fs-card[size="sm"]:not(:defined) { padding: 12px; }
+fs-card:not(:defined) > [slot] { padding: 0 0 12px; }
+fs-card:not(:defined) > [slot="footer"] { margin-top: 12px; }
+fs-carousel:not(:defined) { display: flex; overflow: hidden; padding-bottom: 23px; }
+fs-carousel:not(:defined) > * { flex: none; width: 100%; }
+fs-read-more:not(:defined) { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; padding-bottom: 28px; }
+fs-read-more[trigger-placement]:not(:defined) { padding-bottom: 0; }
+fs-read-more[max-height]:not(:defined) { display: block; max-height: 120px; max-height: attr(max-height px, 120px); }
+fs-chart:not(:defined) { min-height: 254px; min-height: calc(attr(height px, 220px) + 29px); }
+fs-chart[type="progress"]:not(:defined) { display: inline-block; width: 120px; min-height: 120px; }
+fs-chart[type="sparkline"]:not(:defined) { min-height: 40px; }
+fs-async-list:not(:defined), fs-table:not(:defined) { min-height: attr(height px, 0px); }
+fs-filter:not(:defined) { min-height: 40px; }
+fs-rich-text-editor:not(:defined) { min-height: 210px; }
+[hidden]:not(:defined) { display: none; }
+}
+
+/* Fuera de las capas: el tema elegido manda aunque tu página tenga su propio color-scheme */
+:root[data-theme="light"] { color-scheme: light; }
+:root[data-theme="dark"] { color-scheme: dark; }

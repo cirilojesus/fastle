@@ -1,0 +1,91 @@
+%PDF-1.4
+%‚„œ”
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [6 0 R 8 0 R 10 0 R] /Count 3 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
+endobj
+5 0 obj
+<< /Length 585 >>
+stream
+0.31 0.27 0.9 rg 0 792 612 -90 re f
+0.93 0.28 0.6 rg 0 702 612 -6 re f
+BT /F2 26 Tf 1 1 1 rg 56 740 Td (Fastle - PDF de ejemplo) Tj ET
+BT /F1 14 Tf 0.1 0.1 0.1 rg 56 650 Td (Componentes web para cualquier framework.) Tj ET
+BT /F1 14 Tf 0.1 0.1 0.1 rg 56 624 Td (Este es un documento de prueba con tres p·ginas.) Tj ET
+BT /F1 14 Tf 0.1 0.1 0.1 rg 56 598 Td (Busca la palabra Fastle con la lupa.) Tj ET
+BT /F1 14 Tf 0.1 0.1 0.1 rg 56 546 Td (Abrir la web de Fastle) Tj ET
+BT /F1 14 Tf 0.1 0.1 0.1 rg 56 520 Td (Ir a la p·gina 3) Tj ET
+BT /F1 10 Tf 0.5 0.5 0.5 rg 280 40 Td (1 / 3) Tj ET
+endstream
+endobj
+6 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 5 0 R /Annots [11 0 R 12 0 R] >>
+endobj
+7 0 obj
+<< /Length 532 >>
+stream
+0.31 0.27 0.9 rg 0 792 612 -90 re f
+0.93 0.28 0.6 rg 0 702 612 -6 re f
+BT /F2 26 Tf 1 1 1 rg 56 740 Td (P·gina 2) Tj ET
+BT /F1 14 Tf 0.1 0.1 0.1 rg 56 650 Td (Baja para ver la p·gina siguiente.) Tj ET
+BT /F1 14 Tf 0.1 0.1 0.1 rg 56 624 Td (Zoom con los botones, Ctrl + rueda, pellizco o doble clic.) Tj ET
+BT /F1 14 Tf 0.1 0.1 0.1 rg 56 598 Td (Selecciona este texto para copiarlo.) Tj ET
+BT /F1 14 Tf 0.1 0.1 0.1 rg 56 572 Td (Con la lupa puedes buscar la palabra Fastle.) Tj ET
+BT /F1 10 Tf 0.5 0.5 0.5 rg 280 40 Td (2 / 3) Tj ET
+endstream
+endobj
+8 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 7 0 R >>
+endobj
+9 0 obj
+<< /Length 290 >>
+stream
+0.31 0.27 0.9 rg 0 792 612 -90 re f
+0.93 0.28 0.6 rg 0 702 612 -6 re f
+BT /F2 26 Tf 1 1 1 rg 56 740 Td (P·gina 3) Tj ET
+BT /F1 14 Tf 0.1 0.1 0.1 rg 56 650 Td (Fin del documento.) Tj ET
+BT /F1 14 Tf 0.1 0.1 0.1 rg 56 624 Td (Fastle) Tj ET
+BT /F1 10 Tf 0.5 0.5 0.5 rg 280 40 Td (3 / 3) Tj ET
+endstream
+endobj
+10 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 9 0 R >>
+endobj
+11 0 obj
+<< /Type /Annot /Subtype /Link /Rect [56 540 330 560] /Border [0 0 0] /A << /S /URI /URI (https://fastle-ui.web.app) >> >>
+endobj
+12 0 obj
+<< /Type /Annot /Subtype /Link /Rect [56 514 300 534] /Border [0 0 0] /Dest [10 0 R /XYZ 0 792 0] >>
+endobj
+13 0 obj
+<< /Title (Fastle - ejemplo) >>
+endobj
+xref
+0 14
+0000000000 65535 f 
+0000000015 00000 n 
+0000000064 00000 n 
+0000000134 00000 n 
+0000000231 00000 n 
+0000000333 00000 n 
+0000000968 00000 n 
+0000001128 00000 n 
+0000001710 00000 n 
+0000001846 00000 n 
+0000002186 00000 n 
+0000002323 00000 n 
+0000002462 00000 n 
+0000002579 00000 n 
+trailer
+<< /Size 14 /Root 1 0 R /Info 13 0 R >>
+startxref
+2627
+%%EOF

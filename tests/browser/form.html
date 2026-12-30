@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><title>fastle: prueba de formularios</title>
+  <script type="module">
+import '../../dist/core/index.js';
+const results = [];
+const check = (name, ok, extra = '') => results.push({ name, ok: !!ok, extra: String(extra) });
+await customElements.whenDefined('fs-input');
+
+document.body.innerHTML = `
+<form id="f">
+  <fieldset id="fs">
+    <fs-input name="email" type="email" required value=""></fs-input>
+    <fs-input name="nombre" value="Ana"></fs-input>
+    <fs-checkbox name="terminos" required></fs-checkbox>
+    <fs-switch name="avisos" value="si" checked></fs-switch>
+    <fs-button id="send" type="submit">Enviar</fs-button>
+    <fs-button id="reset" name="submit" type="reset">Limpiar</fs-button>
+  </fieldset>
+</form>`;
+const f = document.getElementById('f');
+const [email, nombre] = f.querySelectorAll('fs-input');
+const terminos = f.querySelector('fs-checkbox');
+let submits = 0;
+f.addEventListener('submit', (e) => { e.preventDefault(); submits++; });
+
+check('el navegador soporta formularios con componentes', 'attachInternals' in HTMLElement.prototype);
+check('vacío y required: el formulario no es válido', !f.checkValidity());
+document.getElementById('send').click();
+check('submit no se envía si no es válido', submits === 0);
+check('el campo inválido muestra el mensaje del navegador', email.shadowRoot.querySelector('.field-msg').textContent.length > 0, email.shadowRoot.querySelector('.field-msg').textContent);
+
+email.value = 'no-es-correo';
+check('type=email valida el formato', email.validity.typeMismatch);
+email.value = 'ana@correo.com';
+terminos.checked = true;
+check('con todo bien, es válido', f.checkValidity());
+document.getElementById('send').click();
+check('submit con type="submit" envía', submits === 1);
+
+const data = Object.fromEntries(new FormData(f));
+check('FormData lleva los valores', data.email === 'ana@correo.com' && data.nombre === 'Ana' && data.terminos === 'on' && data.avisos === 'si', JSON.stringify(data));
+
+email.setAttribute('error', 'Ya existe');
+check('el atributo error bloquea el envío', !f.checkValidity());
+email.removeAttribute('error');
+
+document.getElementById('reset').click();
+check('reset vuelve a los valores iniciales', email.value === '' && nombre.value === 'Ana' && !terminos.checked && f.querySelector('fs-switch').checked, JSON.stringify({e: email.value, n: nombre.value, t: terminos.checked, s: f.querySelector('fs-switch').checked}));
+
+nombre.shadowRoot.querySelector('input').dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true }));
+check('Enter en un campo intenta enviar (aquí no: vacío)', submits === 1);
+
+document.getElementById('fs').disabled = true;
+await new Promise((r) => setTimeout(r, 0));
+check('fieldset disabled desactiva los campos', email.shadowRoot.querySelector('input').disabled);
+check('fieldset disabled desactiva el botón', document.getElementById('send').isDisabled && !document.getElementById('send').hasAttribute('disabled'));
+document.getElementById('fs').disabled = false;
+await new Promise((r) => setTimeout(r, 0));
+check('al reactivar el fieldset, el botón vuelve a funcionar', !document.getElementById('send').isDisabled);
+check('al reactivar el fieldset, los campos vuelven a funcionar', !email.shadowRoot.querySelector('input').disabled && !terminos.shadowRoot.querySelector('input').disabled);
+
+const out = document.createElement('pre'); out.id = 'out'; out.textContent = JSON.stringify(results); document.body.append(out);
+</script></head><body></body></html>
