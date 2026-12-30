@@ -1156,7 +1156,7 @@ ${([['Madrid', 1240], ['Barcelona', 1080], ['Valencia', 620], ['Sevilla', 540], 
     ],
     icon: [
         {
-            note: 'Con la fuente de iconos: instala `youricons-css`, importa `fastle/icons.css` y pon `yi yi-nombre`.',
+            note: 'Con la fuente de iconos: instala `youricons-css`, importa `fastle-ui/icons.css` y pon `yi yi-nombre`.',
             html: `<i class="yi yi-heart" style="font-size:32px;color:var(--fs-secondary-100)" aria-hidden="true"></i>
 <i class="yi yi-heart yi-solid" style="font-size:32px;color:var(--fs-secondary-100)" aria-hidden="true"></i>
 <i class="yi yi-star yi-duotone" style="font-size:32px;color:var(--fs-warning-100)" aria-hidden="true"></i>

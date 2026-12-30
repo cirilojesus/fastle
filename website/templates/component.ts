@@ -27,9 +27,9 @@ export function componentPage(c: ComponentDoc, api: Api) {
         ${keyboard ? h2('Teclado') + p(keyboard) : ''}
         ${h2('Importar')}
         ${frameworkTabs([
-            { id: 'html', label: 'HTML', content: code('js', `import 'fastle/${elements[0]?.module ?? c.slug}'; // solo este\nimport 'fastle';${' '.repeat(Math.max(0, (elements[0]?.module ?? c.slug).length + 1))} // o todos`) },
-            { id: 'css', label: 'CSS', content: code('js', `import 'fastle/fastle.css'; // sin JavaScript${c.slug === 'icon' ? `\nimport 'fastle/icons.css';` : ''}`) },
-            ...['React', 'Vue', 'Angular', 'Svelte'].map((label) => ({ id: label.toLowerCase(), label, content: code('js', `import { ${c.tags.map(componentOf).join(', ')} } from 'fastle/${label.toLowerCase()}';`) })),
+            { id: 'html', label: 'HTML', content: code('js', `import 'fastle-ui/${elements[0]?.module ?? c.slug}'; // solo este\nimport 'fastle-ui';${' '.repeat(Math.max(0, (elements[0]?.module ?? c.slug).length + 1))} // o todos`) },
+            { id: 'css', label: 'CSS', content: code('js', `import 'fastle-ui/fastle.css'; // sin JavaScript${c.slug === 'icon' ? `\nimport 'fastle-ui/icons.css';` : ''}`) },
+            ...['React', 'Vue', 'Angular', 'Svelte'].map((label) => ({ id: label.toLowerCase(), label, content: code('js', `import { ${c.tags.map(componentOf).join(', ')} } from 'fastle-ui/${label.toLowerCase()}';`) })),
         ])}
         ${h2('API')}
         ${elements.map((element, i) => componentApi(element, api, i > 0)).join('')}

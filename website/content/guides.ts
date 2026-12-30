@@ -141,9 +141,9 @@ export const GUIDES: Guide[] = [
             installTabs(),
             h2('Solo lo que uses'),
             p('Importa uno a uno y tu web solo carga esos:'),
-            code('js', "import 'fastle/variables.css';\nimport 'fastle/button';\nimport 'fastle/input';\n\n// Las funciones se importan del archivo de su componente\nimport { showAlert } from 'fastle/alert';", 'main.js'),
-            p('O usa `fastle/auto`, que descarga cada componente cuando aparece en la página:'),
-            code('js', "import 'fastle/variables.css';\nimport 'fastle/auto';", 'main.js'),
+            code('js', "import 'fastle-ui/variables.css';\nimport 'fastle-ui/button';\nimport 'fastle-ui/input';\n\n// Las funciones se importan del archivo de su componente\nimport { showAlert } from 'fastle-ui/alert';", 'main.js'),
+            p('O usa `fastle-ui/auto`, que descarga cada componente cuando aparece en la página:'),
+            code('js', "import 'fastle-ui/variables.css';\nimport 'fastle-ui/auto';", 'main.js'),
             h2('Iconos'),
             p('Escribe el nombre de cualquier icono de youricons, sin importarlo. Cada uno se descarga al usarlo y pesa medio KB.'),
             code('html', '<fs-button icon="rocket">Publicar</fs-button>\n<fs-icon name="heart" size="32"></fs-icon>'),
@@ -182,7 +182,7 @@ export const GUIDES: Guide[] = [
             palette(MORE_COLORS),
             h2('Un color tuyo'),
             p('Con un nombre nuevo tienes un `color-scheme` nuevo:'),
-            code('js', "import { setColors } from 'fastle';\n\nsetColors({ marca: '#F97316' });\n\n// <fs-button color-scheme=\"marca\">\n// <div class=\"bg-marca-50 color-marca border-marca-2\">"),
+            code('js', "import { setColors } from 'fastle-ui';\n\nsetColors({ marca: '#F97316' });\n\n// <fs-button color-scheme=\"marca\">\n// <div class=\"bg-marca-50 color-marca border-marca-2\">"),
             p('Si el color es claro, el texto de encima se pone oscuro solo. Para elegirlo tú: `setColors({ \'marca-on\': \'#000\' })`.'),
             '<p>En <a href="/docs/variables/">Variables CSS</a> están los fondos, el redondeo, las sombras y la letra.</p>',
         ].join(''),
@@ -342,7 +342,7 @@ fastle.setTheme('dark');`),
             example('guia-idiomas', api),
             h2('1. Carga tus textos'),
             p('Una sola vez, en un archivo que importes al empezar:'),
-            code('js', `import { initTranslate } from 'fastle/i18n';
+            code('js', `import { initTranslate } from 'fastle-ui/i18n';
 
 initTranslate({
   es: { home: { title: 'Bienvenido', hola: 'Hola, {{nombre}}' } },
@@ -352,7 +352,7 @@ initTranslate({
             p('`t`, `setLang` y `getLang` son las mismas en todas partes:'),
             frameworkTabs([
                 { id: 'html', label: 'HTML', content: p('Con `data-t` el texto se pone y se cambia solo. `data-t-placeholder` es para ese atributo; vale cualquiera:') + code('html', `<h1 data-t="home.title"></h1>
-<input data-t-placeholder="home.title">`, 'index.html') + p('Desde JavaScript, `onLangChange` avisa cuando cambia el idioma:') + code('js', `import { onLangChange, setLang, t } from 'fastle/i18n';
+<input data-t-placeholder="home.title">`, 'index.html') + p('Desde JavaScript, `onLangChange` avisa cuando cambia el idioma:') + code('js', `import { onLangChange, setLang, t } from 'fastle-ui/i18n';
 
 const pinta = () => (document.querySelector('p').textContent = t('home.hola', { nombre: 'Ana' }));
 pinta();
@@ -361,7 +361,7 @@ onLangChange(pinta);
 document.querySelector('button').onclick = () => setLang('en');`, 'main.js') },
                 { id: 'css', label: 'CSS', content: p('Igual que en HTML, con las funciones de `fastle.js`:') + code('html', `<h1 data-t="home.title"></h1>
 <button class="btn" onclick="fastle.setLang('en')">English</button>`, 'index.html') },
-                { id: 'react', label: 'React', content: code('jsx', `import { Button, useTranslate } from 'fastle/react';
+                { id: 'react', label: 'React', content: code('jsx', `import { Button, useTranslate } from 'fastle-ui/react';
 
 export default function Home() {
   const { t, getLang, setLang } = useTranslate();
@@ -374,7 +374,7 @@ export default function Home() {
   );
 }`, 'Home.jsx') + p('`useTranslate` hace que el componente se actualice al cambiar de idioma.') },
                 { id: 'vue', label: 'Vue', content: code('vue', `<script setup>
-import { Button, getLang, setLang, t } from 'fastle/vue';
+import { Button, getLang, setLang, t } from 'fastle-ui/vue';
 </script>
 
 <template>
@@ -383,7 +383,7 @@ import { Button, getLang, setLang, t } from 'fastle/vue';
   <Button :disabled="getLang() === 'en'" @click="setLang('en')">English</Button>
 </template>`, 'Home.vue') },
                 { id: 'angular', label: 'Angular', content: code('angular-ts', `import { Component } from '@angular/core';
-import { Button, getLang, setLang, t } from 'fastle/angular';
+import { Button, getLang, setLang, t } from 'fastle-ui/angular';
 
 @Component({
   selector: 'app-home',
@@ -401,7 +401,7 @@ export class Home {
   protected readonly setLang = setLang;
 }`, 'home.ts') },
                 { id: 'svelte', label: 'Svelte', content: code('svelte', `<script>
-  import { Button, getLang, setLang, t } from 'fastle/svelte';
+  import { Button, getLang, setLang, t } from 'fastle-ui/svelte';
 </script>
 
 <h1>{t('home.title')}</h1>
@@ -415,14 +415,14 @@ export class Home {
             h2('De dónde se importan'),
             p('Son las mismas funciones en todas partes. Puedes mezclarlas.'),
             table(['Desde', 'Qué trae', 'Cuándo'], [
-                ["<code>'fastle/i18n'</code>", rich('`initTranslate`, `t`, `getLang`, `setLang`, `setLanguages` y `onLangChange`'), 'En cualquier archivo. No carga componentes'],
-                ["<code>'fastle'</code>", 'Lo mismo', 'Si ya importas la librería entera'],
-                ["<code>'fastle/vue'</code> <code>'fastle/svelte'</code> <code>'fastle/angular'</code>", rich('Lo mismo, menos `onLangChange`'), 'Junto a los componentes'],
-                ["<code>'fastle/react'</code>", rich('`useTranslate`, `initTranslate`, `setLang` y `setLanguages`'), rich('En React, `t` y `getLang` salen de `useTranslate()`')],
+                ["<code>'fastle-ui/i18n'</code>", rich('`initTranslate`, `t`, `getLang`, `setLang`, `setLanguages` y `onLangChange`'), 'En cualquier archivo. No carga componentes'],
+                ["<code>'fastle-ui'</code>", 'Lo mismo', 'Si ya importas la librería entera'],
+                ["<code>'fastle-ui/vue'</code> <code>'fastle-ui/svelte'</code> <code>'fastle-ui/angular'</code>", rich('Lo mismo, menos `onLangChange`'), 'Junto a los componentes'],
+                ["<code>'fastle-ui/react'</code>", rich('`useTranslate`, `initTranslate`, `setLang` y `setLanguages`'), rich('En React, `t` y `getLang` salen de `useTranslate()`')],
             ]),
-            p('En React, usa `t` de `fastle/i18n` solo fuera del JSX, por ejemplo en un `onClick`. Dentro del JSX no se actualizaría:'),
-            code('jsx', `import { t } from 'fastle/i18n';
-import { showToast } from 'fastle/toast';
+            p('En React, usa `t` de `fastle-ui/i18n` solo fuera del JSX, por ejemplo en un `onClick`. Dentro del JSX no se actualizaría:'),
+            code('jsx', `import { t } from 'fastle-ui/i18n';
+import { showToast } from 'fastle-ui/toast';
 
 const guardar = () => showToast(t('home.title')); // bien: se lee al pulsar`),
             h2('Árabe y hebreo'),
@@ -491,7 +491,7 @@ modal.addEventListener('close-request', (e) => {
         slug: 'funciones', title: 'Funciones', group: 'Referencia',
         summary: 'Lo que puedes llamar desde JavaScript.',
         body: (api) => [
-            p('Impórtalas de `fastle`, o úsalas en el HTML con `fastle.` delante:'),
+            p('Impórtalas de `fastle-ui`, o úsalas en el HTML con `fastle.` delante:'),
             code('html', `<button class="btn" onclick="fastle.setLang('en')">English</button>
 <button class="btn" onclick="fastle.toggleTheme()">Tema</button>`),
             p('Con `fastle.js` están todas menos las del PDF y las de filtros.'),
@@ -505,9 +505,9 @@ modal.addEventListener('close-request', (e) => {
         summary: 'Haz el tuyo con la misma base.',
         body: (api) => [
             p('Un componente es un archivo con sus estilos dentro:'),
-            code('ts', `import { FastleElement, define } from 'fastle/utils/base';
-import { schemeCss } from 'fastle/utils/scheme';
-import { createComponentSheet } from 'fastle/utils/styles';
+            code('ts', `import { FastleElement, define } from 'fastle-ui/utils/base';
+import { schemeCss } from 'fastle-ui/utils/scheme';
+import { createComponentSheet } from 'fastle-ui/utils/styles';
 
 // Sirve dentro del componente y también en la página: <div class="note note-danger">
 const noteSheet = createComponentSheet(\`
@@ -543,7 +543,7 @@ define('fs-note', FsNote);`, 'note.ts'),
     },
     {
         slug: 'tipos', title: 'Tipos', group: 'Referencia',
-        summary: 'Para TypeScript. Se importan de `fastle`.',
+        summary: 'Para TypeScript. Se importan de `fastle-ui`.',
         body: (api) => Object.values(api.types).filter((t) => t.alias !== 'class' || t.members.length)
             .sort((a, b) => a.name.localeCompare(b.name)).map((t) => typeDoc(t, api)).join(''),
     },

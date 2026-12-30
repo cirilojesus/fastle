@@ -14,7 +14,7 @@ export const home = (api: Api) => `
         <h1>Componentes para cualquier web</h1>
         <p class="lead">${COMPONENTS.length} componentes para React, Vue, Angular, Svelte o HTML. Úsalos como etiqueta o solo con sus clases CSS.</p>
         <p class="hero-actions"><a class="btn btn-lg" href="/docs/">Empezar</a><a class="btn btn-lg btn-outline" href="/docs/componentes/">Ver los componentes</a></p>
-        ${code('bash', 'npm i fastle', 'Terminal')}
+        ${code('bash', 'npm i fastle-ui', 'Terminal')}
     </div>
     <div class="ways">
         <fieldset class="ways-tabs">

@@ -56,7 +56,7 @@ tabla.data = [
     <fs-button type="submit">Crear cuenta</fs-button>
   </form>
 </fs-form>`,
-        js: `import { showAlert } from 'fastle';
+        js: `import { showAlert } from 'fastle-ui';
 
 document.getElementById('alta').addEventListener('fs-submit', (e) => {
   showAlert('Cuenta creada para ' + e.detail.values.email, 'success');
@@ -72,7 +72,7 @@ document.getElementById('alta').addEventListener('fs-submit', (e) => {
         title: 'Colores',
         html: ['#4F46E5', '#0F766E', '#EA580C', '#BE123C', '#0369A1'].map((color) =>
             `<button class="home-color" data-color="${color}" style="background:${color}" aria-label="Usar ${color}"></button>`).join('\n'),
-        js: `import { setColors } from 'fastle';
+        js: `import { setColors } from 'fastle-ui';
 
 for (const boton of document.querySelectorAll('[data-color]')) {
   boton.addEventListener('click', () => setColors({ primary: boton.dataset.color }));

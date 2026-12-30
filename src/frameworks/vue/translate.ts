@@ -1,7 +1,7 @@
 import { getCurrentInstance, nextTick, ref, type Ref } from 'vue';
 import { langVersion, onLangChange, onRead } from '../../i18n';
 
-/** t('home.title') en la plantilla: se vuelve a pintar al cambiar el idioma. También vale importarla de 'fastle' */
+/** t('home.title') en la plantilla: se vuelve a pintar al cambiar el idioma. También vale importarla de 'fastle-ui' */
 export { getLang, initTranslate, setLang, setLanguages, t } from '../../i18n';
 
 const version = ref(langVersion());

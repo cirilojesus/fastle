@@ -14,7 +14,7 @@ export const GUIDE_EXAMPLES = {
   <fs-input label="Correo para la factura" type="email" icon="mail" value="ana@correo.com"></fs-input>
   <fs-button slot="footer" id="enviar" icon-right="send" feedback="¡Enviada!" feedback-icon="check">Enviar factura</fs-button>
 </fs-card>`,
-    js: `import { showAlert } from 'fastle';
+    js: `import { showAlert } from 'fastle-ui';
 
 const enviar = document.getElementById('enviar');
 enviar.addEventListener('click', async () => {
@@ -32,7 +32,7 @@ enviar.addEventListener('click', async () => {
 </div>
 <fs-file-upload small multiple></fs-file-upload>
 <fs-search-input></fs-search-input>`,
-    js: `import { setLang } from 'fastle';
+    js: `import { setLang } from 'fastle-ui';
 
 document.getElementById('es').addEventListener('click', () => setLang('es'));
 document.getElementById('en').addEventListener('click', () => setLang('en'));`,
@@ -64,7 +64,7 @@ tabla.addEventListener('selection-change', (e) => {
 <fs-button variant="outline" id="oscuro" icon="moon">Oscuro</fs-button>
 <fs-button variant="outline" id="sistema" icon="monitor">Sistema</fs-button>
 <span id="modo" style="color:var(--fs-text-muted)"></span>`,
-    js: `import { setTheme, getTheme } from 'fastle';
+    js: `import { setTheme, getTheme } from 'fastle-ui';
 
 const modo = document.getElementById('modo');
 const mostrar = () => (modo.textContent = 'getTheme(): ' + getTheme());
@@ -79,7 +79,7 @@ mostrar();`,
 <fs-button id="volver" variant="outline">Volver al original</fs-button>
 <fs-switch checked>Un interruptor</fs-switch>
 <fs-badge>Una etiqueta</fs-badge>`,
-    js: `import { setColors } from 'fastle';
+    js: `import { setColors } from 'fastle-ui';
 
 document.getElementById('cielo').onclick = () => setColors({ primary: '#0EA5E9' });
 document.getElementById('volver').onclick = () => setColors({});`,

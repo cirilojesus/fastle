@@ -1,6 +1,6 @@
-import 'fastle/input';
-import type { FsInput } from 'fastle/input';
-import type { FsModal } from 'fastle/modal';
+import 'fastle-ui/input';
+import type { FsInput } from 'fastle-ui/input';
+import type { FsModal } from 'fastle-ui/modal';
 
 type Entry = { t: string; k: string; u: string; d: string };
 

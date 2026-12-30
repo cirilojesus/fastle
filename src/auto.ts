@@ -1,4 +1,4 @@
-// import 'fastle/auto': carga cada componente la primera vez que su etiqueta aparece en la página. Así se descarga solo lo que se usa
+// import 'fastle-ui/auto': carga cada componente la primera vez que su etiqueta aparece en la página. Así se descarga solo lo que se usa
 import './utils/utilities';
 
 /** Cada etiqueta (sin fs-) y su archivo */
@@ -65,7 +65,7 @@ function look(root: Element | Document) {
         if (!load) continue;
         delete HOME[name];
         // Sin conexión no se queda sin cargar: se prueba otra vez cuando vuelva a aparecer
-        load().catch((error) => { HOME[name] = load; console.error('fastle/auto:', error); });
+        load().catch((error) => { HOME[name] = load; console.error('fastle-ui/auto:', error); });
     }
 }
 

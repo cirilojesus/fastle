@@ -1,5 +1,5 @@
 // Los ejemplos en vivo: carga toda la librería y ejecuta el JavaScript de cada uno
-import 'fastle';
+import 'fastle-ui';
 import examples from 'virtual:examples';
 
 /** Un `document` que busca solo dentro del ejemplo: dos ejemplos de la misma página pueden repetir un id */
@@ -29,7 +29,7 @@ const watcher = new MutationObserver(classes);
 async function classes() {
     if (dataset.fw !== 'css') return;
     watcher.disconnect();
-    await Promise.all([import('fastle/icons.css'), import('../../src/classes/index')]);
+    await Promise.all([import('fastle-ui/icons.css'), import('../../src/classes/index')]);
     for (const root of document.querySelectorAll<HTMLElement>('.live-css[data-js]')) run(root);
 }
 watcher.observe(document.documentElement, { attributeFilter: ['data-fw'] });
@@ -39,7 +39,7 @@ const roots = [...document.querySelectorAll<HTMLElement>('[data-example][data-js
 
 async function pdf() {
     const [pdfjs, worker, { registerPdfJs }] = await Promise.all([
-        import('pdfjs-dist'), import('pdfjs-dist/build/pdf.worker.min.mjs?url'), import('fastle/pdf-viewer'),
+        import('pdfjs-dist'), import('pdfjs-dist/build/pdf.worker.min.mjs?url'), import('fastle-ui/pdf-viewer'),
     ]);
     registerPdfJs(pdfjs, worker.default);
 }

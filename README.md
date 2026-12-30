@@ -19,16 +19,16 @@
 ## Instalación
 
 ```bash
-npm install fastle
+npm install fastle-ui
 ```
 
 Importa las variables una vez, al empezar tu aplicación:
 
 ```js
-import 'fastle/variables.css';
+import 'fastle-ui/variables.css';
 ```
 
-En Angular, añade `fastle/variables.css` a los `styles` de `angular.json`. En Next.js, pon `transpilePackages: ['fastle']` en la configuración.
+En Angular, añade `fastle-ui/variables.css` a los `styles` de `angular.json`. En Next.js, pon `transpilePackages: ['fastle-ui']` en la configuración.
 
 ## Uso
 
@@ -36,7 +36,7 @@ En Angular, añade `fastle/variables.css` a los `styles` de `angular.json`. En N
 
 ```jsx
 import { useState } from 'react';
-import { Button, Input } from 'fastle/react';
+import { Button, Input } from 'fastle-ui/react';
 
 export default function Perfil() {
   const [nombre, setNombre] = useState('');
@@ -54,7 +54,7 @@ export default function Perfil() {
 ```vue
 <script setup>
 import { ref } from 'vue';
-import { Button, Input } from 'fastle/vue';
+import { Button, Input } from 'fastle-ui/vue';
 
 const nombre = ref('');
 </script>
@@ -69,7 +69,7 @@ const nombre = ref('');
 
 ```ts
 import { Component, signal } from '@angular/core';
-import { Button, Input } from 'fastle/angular';
+import { Button, Input } from 'fastle-ui/angular';
 
 @Component({
   selector: 'app-perfil',
@@ -92,7 +92,7 @@ export class Perfil {
 
 ```svelte
 <script>
-  import { Button, Input } from 'fastle/svelte';
+  import { Button, Input } from 'fastle-ui/svelte';
 
   let nombre = $state('');
 </script>
@@ -104,8 +104,8 @@ export class Perfil {
 ### HTML
 
 ```js
-import 'fastle/button'; // uno a uno
-import 'fastle/input';
+import 'fastle-ui/button'; // uno a uno
+import 'fastle-ui/input';
 ```
 
 ```html
@@ -113,12 +113,12 @@ import 'fastle/input';
 <fs-button icon="check">Guardar</fs-button>
 ```
 
-Con `import 'fastle/auto'`, cada componente se descarga cuando aparece en la página. Con `import 'fastle'`, los tienes todos.
+Con `import 'fastle-ui/auto'`, cada componente se descarga cuando aparece en la página. Con `import 'fastle-ui'`, los tienes todos.
 
 ### Solo con clases CSS
 
 ```html
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/fastle/dist/fastle.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/fastle-ui/dist/fastle.css">
 
 <button class="btn btn-danger">Borrar</button>
 ```
@@ -126,7 +126,7 @@ Con `import 'fastle/auto'`, cada componente se descarga cuando aparece en la pá
 Para abrir ventanas, menús o pestañas, añade también el script. Es opcional:
 
 ```html
-<script src="https://cdn.jsdelivr.net/npm/fastle/dist/fastle.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/fastle-ui/dist/fastle.js" defer></script>
 ```
 
 ## Componentes
@@ -146,7 +146,7 @@ PDFViewer usa el visor del navegador. Para tener zoom y búsqueda, [añade pdf.j
 ## Tema, idioma e iconos
 
 ```js
-import { setColors, setIconDefaults, setLang, setTheme } from 'fastle';
+import { setColors, setIconDefaults, setLang, setTheme } from 'fastle-ui';
 
 setTheme('dark');                        // light, dark o system
 setColors({ primary: '#0F766E' });       // calcula sus tonos

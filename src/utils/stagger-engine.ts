@@ -1,5 +1,5 @@
 import { reducedMotion } from './helpers';
-// El motor de fs-stagger, compartido con la versión de clases (fastle/classes: .stagger). Web Animations: no toca
+// El motor de fs-stagger, compartido con la versión de clases (fastle-ui/classes: .stagger). Web Animations: no toca
 // los estilos de los hijos. `attr(nombre)` lee la opción (en fs-stagger, su atributo; en .stagger, data-fs-*)
 
 /** Lo que se puede animar en cada hijo */

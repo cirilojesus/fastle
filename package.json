@@ -1,5 +1,5 @@
 {
-  "name": "fastle",
+  "name": "fastle-ui",
   "version": "0.1.0",
   "description": "Componentes web para React, Vue, Angular, Svelte o HTML, y las mismas piezas solo con clases CSS. / Web components for any framework, or just CSS classes.",
   "type": "module",

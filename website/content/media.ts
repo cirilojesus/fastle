@@ -42,7 +42,7 @@ export const MEDIA: ComponentDoc[] = [
 </fs-select>
 <fs-button icon="heart">Me gusta</fs-button>
 <fs-button variant="outline" icon="bell">Avisos</fs-button>`,
-                js: `import { setIconDefaults } from 'fastle';
+                js: `import { setIconDefaults } from 'fastle-ui';
 
 document.getElementById('estilo').addEventListener('change', (e) => setIconDefaults({ variant: e.detail.value }));`,
             },
@@ -99,7 +99,7 @@ rte.addEventListener('input', (e) => (document.getElementById('html').textConten
   <fs-button id="completa" icon="expand">Pantalla completa</fs-button>
   <span id="indice" style="color:var(--fs-text-muted)">Imagen 1</span>
 </div>`,
-                js: `import { openImageViewer } from 'fastle';
+                js: `import { openImageViewer } from 'fastle-ui';
 
 const visor = document.getElementById('visor');
 visor.addEventListener('index-change', (e) => (document.getElementById('indice').textContent = 'Imagen ' + (e.detail.index + 1)));
@@ -142,7 +142,7 @@ editor.addEventListener('save', (e) => {
                 title: 'A pantalla completa',
                 html: `<fs-button id="abrir" variant="outline" icon="edit">Abrir el editor</fs-button>
 <span id="res" style="color:var(--fs-text-muted)"></span>`,
-                js: `import { openImageEditor } from 'fastle';
+                js: `import { openImageEditor } from 'fastle-ui';
 
 document.getElementById('abrir').onclick = async () => {
   const r = await openImageEditor('/demo/paisaje.png', { format: 'png' });
@@ -164,7 +164,7 @@ document.getElementById('abrir').onclick = async () => {
         description: 'Enseña un PDF en la página o a pantalla completa con `openPDFViewer()`.',
         requires: {
             text: 'Para tener zoom y búsqueda, instala pdf.js con `npm i pdfjs-dist` y regístralo una vez. Sin él, sale el visor del navegador.',
-            code: "import * as pdfjs from 'pdfjs-dist';\nimport worker from 'pdfjs-dist/build/pdf.worker.min.mjs?url'; // con Vite\nimport { registerPdfJs } from 'fastle/pdf-viewer';\n\nregisterPdfJs(pdfjs, worker);",
+            code: "import * as pdfjs from 'pdfjs-dist';\nimport worker from 'pdfjs-dist/build/pdf.worker.min.mjs?url'; // con Vite\nimport { registerPdfJs } from 'fastle-ui/pdf-viewer';\n\nregisterPdfJs(pdfjs, worker);",
         },
         examples: [
             {
@@ -176,7 +176,7 @@ document.getElementById('abrir').onclick = async () => {
   <fs-button id="completa" variant="subtle">Pantalla completa</fs-button>
   <span id="info" style="color:var(--fs-text-muted)">—</span>
 </div>`,
-                js: `import { openPDFViewer } from 'fastle';
+                js: `import { openPDFViewer } from 'fastle-ui';
 
 const pdf = document.getElementById('pdf');
 const info = document.getElementById('info');

@@ -22,7 +22,7 @@ export type FwSource = { html: string; js?: string; frameworks?: Partial<Record<
 /** Lo que se sabe de cada etiqueta (de build/api.ts): su clase y los atributos que no se pueden pasar tal cual como propiedad */
 export type TagMeta = (tag: string) => { className?: string; module?: string } | undefined;
 
-/** <fs-date-picker> es DatePicker en fastle/react, fastle/vue… */
+/** <fs-date-picker> es DatePicker en fastle-ui/react, fastle-ui/vue… */
 export const componentOf = (tag: string) => tag.slice(3).split('-').map((word) => word[0].toUpperCase() + word.slice(1)).join('');
 
 /** Funciones de fastle que devuelven con qué dejar de escuchar (se limpian al desmontar) */
@@ -232,7 +232,7 @@ class Analysis {
 
         for (const st of body) {
             if (st.type === 'ImportDeclaration') {
-                if (!['fastle', 'youricons'].includes(st.source.value)) this.fail('solo se puede importar de fastle o youricons', st);
+                if (!['fastle-ui', 'youricons'].includes(st.source.value)) this.fail('solo se puede importar de fastle-ui o youricons', st);
                 st.specifiers.forEach((s: Node) => { this.imports.push(s.local.name); this.importFrom.set(s.local.name, st.source.value); });
             } else if (st.type === 'VariableDeclaration' && st.declarations.length === 1 && st.declarations[0].id.type === 'Identifier' && isGetById(st.declarations[0].init)) {
                 this.aliases.set(st.declarations[0].id.name, st.declarations[0].init.arguments[0].value);
@@ -566,18 +566,18 @@ function template(o: TplOpts) {
 // ───────────────────────── Cada framework ─────────────────────────
 
 /** Los import de fastle y youricons, y las llamadas que se hacen al cargar (setColors…) */
-/** Los componentes que usa el ejemplo: import { Button } from 'fastle/react' */
+/** Los componentes que usa el ejemplo: import { Button } from 'fastle-ui/react' */
 const components = (a: Analysis) => [...new Set(allEls(a.nodes).map((el) => el.tagName!).filter((tag) => tag.startsWith('fs-')).map(componentOf))].sort();
 const libImports = (a: Analysis, e: Emitter, fw: Fw, meta: TagMeta) => {
     const own = components(a);
     // Los que solo se crean desde el JavaScript (document.createElement('fs-badge')) se cargan con su archivo
     const created = [...new Set(a.src.match(/\bfs-[a-z-]+(?=['">\s])/g) ?? [])].filter((tag) => meta(tag) && !own.includes(componentOf(tag)));
-    const extra = [...new Set(created.map((tag) => `import 'fastle/${meta(tag)!.module}';\n`))].join('');
-    const wrappers = extra + (own.length ? `import { ${own.join(', ')} } from 'fastle/${fw}';\n` : '');
-    const from = (src: string) => a.imports.filter(n => (a.importFrom.get(n) ?? 'fastle') === src);
+    const extra = [...new Set(created.map((tag) => `import 'fastle-ui/${meta(tag)!.module}';\n`))].join('');
+    const wrappers = extra + (own.length ? `import { ${own.join(', ')} } from 'fastle-ui/${fw}';\n` : '');
+    const from = (src: string) => a.imports.filter(n => (a.importFrom.get(n) ?? 'fastle-ui') === src);
     const line = (src: string) => (from(src).length ? `import { ${from(src).join(', ')} } from '${src}';\n` : '');
     const globals = a.globals.map(st => e.node(st)).join('\n');
-    return wrappers + line('youricons') + line('fastle') + (globals ? '\n' + globals + '\n' : '');
+    return wrappers + line('youricons') + line('fastle-ui') + (globals ? '\n' + globals + '\n' : '');
 };
 const literalOrName = (b: Binding) => b.literal ?? b.name!;
 
@@ -757,7 +757,7 @@ function angular(a: Analysis, name: string, meta: TagMeta): FwCode {
     const code = [
         `import { ${sortCore.join(', ')} } from '@angular/core';\n`,
         libImports(a, e, 'angular', meta),
-        types.size ? `import type { ${[...types].sort().join(', ')} } from 'fastle';\n` : '',
+        types.size ? `import type { ${[...types].sort().join(', ')} } from 'fastle-ui';\n` : '',
         mod.length ? '\n' + mod.join('\n') + '\n' : '',
         `\n@Component({\n  selector: '${selector}',\n${used.length ? `  imports: [${used.join(', ')}],\n` : ''}  template: \`\n${indent(tpl.replace(/\\/g, '\\\\').replace(/`/g, '\\`').replace(/\$\{/g, '\\${'), 4)}\n  \`,\n})\n`,
         cls.length ? `export class ${name} {\n${indent(cls.join('\n\n').replace(/;\n\n(protected|private) readonly/g, ';\n$1 readonly'), 2)}\n}\n` : `export class ${name} {}\n`,

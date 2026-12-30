@@ -64,7 +64,7 @@ tabla.addEventListener('selection-change', (e) => {
                 description: 'Con un `ListStore` y `height`: carga más filas al llegar al final. Las filas de resumen ocupan tres columnas (`colSpan`).',
                 layout: 'stack',
                 html: `<fs-table id="api" height="260" size="sm"></fs-table>`,
-                js: `import { ListStore } from 'fastle';
+                js: `import { ListStore } from 'fastle-ui';
 
 const eur = new Intl.NumberFormat('es-ES', { style: 'currency', currency: 'EUR' });
 const movimientos = Array.from({ length: 60 }, (_, i) => i % 10 === 9
@@ -138,7 +138,7 @@ vacia.data = [];`,
                 layout: 'stack',
                 html: `<fs-filter id="filtro" show-chips size="sm"></fs-filter>
 <fs-table id="filtrada" size="sm" bordered height="300" empty-text="Ningún pedido con esos filtros"></fs-table>`,
-                js: `import { filterData } from 'fastle';
+                js: `import { filterData } from 'fastle-ui';
 
 ${PEDIDOS}
 

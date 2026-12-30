@@ -4,9 +4,9 @@ import { frameworkTabs } from '../templates/tabs';
 /** Cómo empezar en cada sitio. La pestaña elegida es la misma que en los ejemplos */
 export const installTabs = () => frameworkTabs([
     { id: 'html', label: 'HTML', content: [
-        code('bash', 'npm i fastle', 'Terminal'),
+        code('bash', 'npm i fastle-ui', 'Terminal'),
         p('Importa la librería una vez, con Vite o parecido:'),
-        code('js', "import 'fastle/variables.css'; // colores, medidas y modo oscuro\nimport 'fastle';", 'main.js'),
+        code('js', "import 'fastle-ui/variables.css'; // colores, medidas y modo oscuro\nimport 'fastle-ui';", 'main.js'),
         code('html', `<fs-button icon="heart">Me gusta</fs-button>
 <fs-switch checked>Avisos</fs-switch>`, 'index.html'),
     ].join('') },
@@ -16,16 +16,16 @@ export const installTabs = () => frameworkTabs([
         p('Si quieres que hagan lo mismo que los componentes, añade `fastle.js`. Es opcional:'),
         code('html', '<link rel="stylesheet" href="fastle.css">\n<script src="fastle.js" defer></script>', 'index.html'),
         p('Con Vite o parecido:'),
-        code('js', "import 'fastle/fastle.css';\nimport 'fastle/fastle.js';  // opcional\nimport 'fastle/icons.css'; // solo si usas iconos, con npm i youricons-css: <i class=\"yi yi-heart\"></i>", 'main.js'),
+        code('js', "import 'fastle-ui/fastle.css';\nimport 'fastle-ui/fastle.js';  // opcional\nimport 'fastle-ui/icons.css'; // solo si usas iconos, con npm i youricons-css: <i class=\"yi yi-heart\"></i>", 'main.js'),
         '<p>Qué añade el script está en <a href="/docs/clases/#fastle-js">Clases CSS</a>.</p>',
     ].join('') },
     { id: 'react', label: 'React', content: [
-        code('bash', 'npm i fastle', 'Terminal'),
+        code('bash', 'npm i fastle-ui', 'Terminal'),
         p('Importa las variables una vez, al empezar:'),
-        code('js', "import 'fastle/variables.css';", 'main.jsx'),
+        code('js', "import 'fastle-ui/variables.css';", 'main.jsx'),
         p('Después, cada componente por su nombre. Solo se cargan los que uses:'),
         code('jsx', `import { useRef, useState } from 'react';
-import { Button, Modal, Table } from 'fastle/react';
+import { Button, Modal, Table } from 'fastle-ui/react';
 
 export default function Pedidos({ columnas, pedidos }) {
   const [elegidos, setElegidos] = useState([]);
@@ -39,16 +39,16 @@ export default function Pedidos({ columnas, pedidos }) {
     </>
   );
 }`, 'Pedidos.jsx'),
-        p('Con `ref` llamas a sus métodos, como `show()`. En Next.js añade `transpilePackages: [\'fastle\']` a la configuración.'),
+        p('Con `ref` llamas a sus métodos, como `show()`. En Next.js añade `transpilePackages: [\'fastle-ui\']` a la configuración.'),
     ].join('') },
     { id: 'vue', label: 'Vue', content: [
-        code('bash', 'npm i fastle', 'Terminal'),
+        code('bash', 'npm i fastle-ui', 'Terminal'),
         p('Importa las variables una vez, al empezar:'),
-        code('js', "import 'fastle/variables.css';", 'main.js'),
+        code('js', "import 'fastle-ui/variables.css';", 'main.js'),
         p('Los campos funcionan con `v-model` y los slots con `<template #nombre>`:'),
         code('vue', `<script setup>
 import { ref } from 'vue';
-import { Button, Card, Input } from 'fastle/vue';
+import { Button, Card, Input } from 'fastle-ui/vue';
 
 const nombre = ref('');
 </script>
@@ -63,10 +63,10 @@ const nombre = ref('');
 </template>`, 'Perfil.vue'),
     ].join('') },
     { id: 'angular', label: 'Angular', content: [
-        code('bash', 'npm i fastle', 'Terminal'),
-        p('Añade `fastle/variables.css` a los `styles` de `angular.json`. Después, importa cada componente donde lo uses:'),
+        code('bash', 'npm i fastle-ui', 'Terminal'),
+        p('Añade `fastle-ui/variables.css` a los `styles` de `angular.json`. Después, importa cada componente donde lo uses:'),
         code('angular-ts', `import { Component, signal } from '@angular/core';
-import { Button, Input } from 'fastle/angular';
+import { Button, Input } from 'fastle-ui/angular';
 
 @Component({
   selector: 'app-perfil',
@@ -85,12 +85,12 @@ export class Perfil {
 }`, 'perfil.ts'),
     ].join('') },
     { id: 'svelte', label: 'Svelte', content: [
-        code('bash', 'npm i fastle', 'Terminal'),
+        code('bash', 'npm i fastle-ui', 'Terminal'),
         p('Con Svelte 5. Importa las variables una vez, al empezar:'),
-        code('js', "import 'fastle/variables.css';", 'main.js'),
+        code('js', "import 'fastle-ui/variables.css';", 'main.js'),
         p('Los campos funcionan con `bind:value` o `bind:checked`, y los slots son snippets:'),
         code('svelte', `<script>
-  import { Button, Card, Input } from 'fastle/svelte';
+  import { Button, Card, Input } from 'fastle-ui/svelte';
 
   let nombre = $state('');
 </script>

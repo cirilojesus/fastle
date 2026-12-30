@@ -6,7 +6,7 @@ export type Example = {
     description?: string;
     /** El HTML del ejemplo: se ve funcionando y como código */
     html: string;
-    /** Su JavaScript. Los import de 'fastle' funcionan y `document` busca solo dentro del ejemplo */
+    /** Su JavaScript. Los import de 'fastle-ui' funcionan y `document` busca solo dentro del ejemplo */
     js?: string;
     /** row (por defecto): en fila; stack: uno debajo de otro, a todo el ancho */
     layout?: 'row' | 'stack';

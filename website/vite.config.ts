@@ -11,10 +11,10 @@ export default defineConfig({
     // La web usa la librería de ../src: siempre enseña lo que hay en el código
     resolve: {
         alias: [
-            { find: /^fastle$/, replacement: `${src}/index.ts` },
-            { find: /^fastle\/variables\.css$/, replacement: `${src}/utils/variables.css` },
-            { find: /^fastle\/icons\.css$/, replacement: `${src}/icons.css` },
-            { find: /^fastle\/(.+)$/, replacement: `${src}/$1.ts` },
+            { find: /^fastle-ui$/, replacement: `${src}/index.ts` },
+            { find: /^fastle-ui\/variables\.css$/, replacement: `${src}/utils/variables.css` },
+            { find: /^fastle-ui\/icons\.css$/, replacement: `${src}/icons.css` },
+            { find: /^fastle-ui\/(.+)$/, replacement: `${src}/$1.ts` },
         ],
     },
     server: { port: 5181, strictPort: true, open: true, fs: { allow: [path.resolve(import.meta.dirname, '..')] } },

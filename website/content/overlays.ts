@@ -16,7 +16,7 @@ export const FEEDBACK: ComponentDoc[] = [
 <fs-button color-scheme="danger" id="err">Error</fs-button>
 <fs-button color-scheme="warning" id="warn">Aviso con título</fs-button>
 <fs-button color-scheme="info" variant="subtle" id="sub">Subtle abajo</fs-button>`,
-                js: `import { showAlert } from 'fastle';
+                js: `import { showAlert } from 'fastle-ui';
 
 document.getElementById('ok').onclick = () => showAlert('Cambios guardados', 'success', { icon: 'check' });
 document.getElementById('err').onclick = () => showAlert('Sin conexión con el servidor', 'danger', { closable: true }, 5000);
@@ -47,7 +47,7 @@ document.getElementById('sub').onclick = () => showAlert('Aviso suave, abajo', '
                 title: 'showToast',
                 html: `<fs-button id="guardar">Guardar</fs-button>
 <fs-button id="borrar" color-scheme="danger" variant="outline">Borrar</fs-button>`,
-                js: `import { showToast } from 'fastle';
+                js: `import { showToast } from 'fastle-ui';
 
 document.getElementById('guardar').onclick = () => showToast('Guardado', { variant: 'success' });
 document.getElementById('borrar').onclick = () => showToast('Pedido borrado', { variant: 'danger', duration: 5000 });`,
@@ -83,7 +83,7 @@ document.getElementById('borrar').onclick = () => showToast('Pedido borrado', { 
                 description: '`showSpinner` lo enseña hasta que llamas a `hide()`. `withSpinner` lo quita solo al terminar la promesa.',
                 html: `<fs-button id="uno">showSpinner (2 s)</fs-button>
 <fs-button id="dos" variant="outline">withSpinner</fs-button>`,
-                js: `import { showSpinner, withSpinner } from 'fastle';
+                js: `import { showSpinner, withSpinner } from 'fastle-ui';
 
 document.getElementById('uno').onclick = () => showSpinner({ message: 'Conectando…', duration: 2000 });
 document.getElementById('dos').onclick = () =>
@@ -237,7 +237,7 @@ document.getElementById('entendido').onclick = () => small.close();`,
                 layout: 'stack',
                 html: `<div><fs-button variant="subtle" id="dinamico">openModal({…})</fs-button></div>
 <pre id="res">—</pre>`,
-                js: `import { openModal } from 'fastle';
+                js: `import { openModal } from 'fastle-ui';
 
 document.getElementById('dinamico').onclick = async () => {
   const modal = openModal({

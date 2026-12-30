@@ -1,6 +1,6 @@
 import { Directive, ElementRef, effect, inject, type Signal } from '@angular/core';
 import { applyProps, type Meta, type Values } from '../apply';
-// Para que t se actualice sola, también si se importa de 'fastle'
+// Para que t se actualice sola, también si se importa de 'fastle-ui'
 import './translate';
 
 /** Pasa las entradas de cada componente a su elemento <fs-…> cuando cambian */

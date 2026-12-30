@@ -1,6 +1,6 @@
 import { cloneVNode, h, type FunctionalComponent, type HTMLAttributes, type Slots, type VNode } from 'vue';
 import { applyProps, split, type Meta, type Values } from '../apply';
-// Para que t se actualice sola, también si se importa de 'fastle'
+// Para que t se actualice sola, también si se importa de 'fastle-ui'
 import './translate';
 
 /** v-model, además de las propiedades del componente y las de cualquier elemento */

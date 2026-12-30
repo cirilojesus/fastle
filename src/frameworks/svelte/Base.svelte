@@ -1,7 +1,7 @@
 <script lang="ts">
     import type { Snippet } from 'svelte';
     import { applyProps, split, type Meta, type Values } from '../apply';
-    // Para que t se actualice sola, también si se importa de 'fastle'
+    // Para que t se actualice sola, también si se importa de 'fastle-ui'
     import './translate';
 
     let { tag, meta, slots, props, children, model, element = $bindable(), value = $bindable() }: {

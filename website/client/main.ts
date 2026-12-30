@@ -1,12 +1,12 @@
 // Lo que lleva cada página: los componentes que usa la propia web. El resto llega con los ejemplos (live.ts)
-import 'fastle/button';
-import 'fastle/badge';
-import 'fastle/card';
-import 'fastle/alert';
-import 'fastle/switch';
-import 'fastle/modal';
-import type { FsModal } from 'fastle/modal';
-import { toggleTheme } from 'fastle/theme';
+import 'fastle-ui/button';
+import 'fastle-ui/badge';
+import 'fastle-ui/card';
+import 'fastle-ui/alert';
+import 'fastle-ui/switch';
+import 'fastle-ui/modal';
+import type { FsModal } from 'fastle-ui/modal';
+import { toggleTheme } from 'fastle-ui/theme';
 
 document.addEventListener('click', async (event) => {
     if (!(event.target instanceof Element)) return;

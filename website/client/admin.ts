@@ -1,9 +1,9 @@
 // El panel de comentarios (/admin/): solo entra la cuenta de admin y solo enseña los de esta web
-import 'fastle/input';
-import 'fastle/select';
-import 'fastle/table';
-import type { FsTable } from 'fastle/table';
-import { showToast } from 'fastle/toast';
+import 'fastle-ui/input';
+import 'fastle-ui/select';
+import 'fastle-ui/table';
+import type { FsTable } from 'fastle-ui/table';
+import { showToast } from 'fastle-ui/toast';
 import { deleteComment, errorText, isSignedIn, listComments, markRead, signIn, signOut, TYPES, type SavedComment } from './comments-api';
 
 const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;

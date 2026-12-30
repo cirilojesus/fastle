@@ -1,7 +1,7 @@
 // La ventana para enviar un comentario. La abre el botón flotante
-import 'fastle/input';
-import type { FsModal } from 'fastle/modal';
-import { showToast } from 'fastle/toast';
+import 'fastle-ui/input';
+import type { FsModal } from 'fastle-ui/modal';
+import { showToast } from 'fastle-ui/toast';
 import { errorText, sendComment, TYPES } from './comments-api';
 
 let modal: FsModal | undefined;

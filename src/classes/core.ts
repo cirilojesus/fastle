@@ -51,7 +51,7 @@ export async function emitAndWait(element: Element, type: string, detail: object
     if (promise) { waiting?.(); return promise; }
 }
 
-/** El HTML de un icono de la fuente (fastle/icons.css) */
+/** El HTML de un icono de la fuente (fastle-ui/icons.css) */
 export const icon = (name: string) => `<i class="yi yi-${name}" aria-hidden="true"></i>`;
 /** Para comparar textos sin acentos ni mayúsculas */
 export const plain = (text: string) => normalize(text).trim();

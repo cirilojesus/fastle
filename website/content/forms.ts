@@ -80,7 +80,7 @@ nombre.addEventListener('input', () => (out.textContent = nombre.value + ' · ' 
 dpto.addEventListener('change', () => (out.textContent = nombre.value + ' · ' + dpto.value));`,
                 frameworks: {
                     react: `import { useState } from 'react';
-import { Input, Option, Select } from 'fastle/react';
+import { Input, Option, Select } from 'fastle-ui/react';
 
 export default function ValorEnlazado() {
   const [nombre, setNombre] = useState('Ana');
@@ -101,7 +101,7 @@ export default function ValorEnlazado() {
 }`,
                     vue: `<script setup>
 import { ref } from 'vue';
-import { Input, Option, Select } from 'fastle/vue';
+import { Input, Option, Select } from 'fastle-ui/vue';
 
 const nombre = ref('Ana');
 const dpto = ref('soporte');
@@ -118,7 +118,7 @@ const dpto = ref('soporte');
   <pre>{{ nombre }} · {{ dpto }}</pre>
 </template>`,
                     angular: `import { Component, signal } from '@angular/core';
-import { Input, Option, Select } from 'fastle/angular';
+import { Input, Option, Select } from 'fastle-ui/angular';
 
 @Component({
   selector: 'app-valor-enlazado',
@@ -139,7 +139,7 @@ export class ValorEnlazado {
   protected readonly dpto = signal('soporte');
 }`,
                     svelte: `<script>
-  import { Input, Option, Select } from 'fastle/svelte';
+  import { Input, Option, Select } from 'fastle-ui/svelte';
 
   let nombre = $state('Ana');
   let dpto = $state('soporte');
@@ -211,7 +211,7 @@ terminos.addEventListener('change', () => {
                 title: 'Modo oscuro con un interruptor',
                 description: '`setTheme` cambia el modo de toda la página.',
                 html: `<fs-switch id="oscuro">Modo oscuro</fs-switch>`,
-                js: `import { setTheme, getTheme } from 'fastle';
+                js: `import { setTheme, getTheme } from 'fastle-ui';
 
 const sw = document.getElementById('oscuro');
 sw.checked = getTheme() === 'dark';
@@ -545,7 +545,7 @@ subida.addEventListener('uploaded', (e) => console.log(e.detail.result.url));`,
                 layout: 'stack',
                 html: `<fs-color-picker id="fondo" inline alpha format="rgb" value="rgba(14, 165, 233, 0.6)"></fs-color-picker>
 <div id="muestra" style="padding:16px;border-radius:8px;background:rgba(14, 165, 233, 0.6);color:#111111">Así queda</div>`,
-                js: `import { readableColor } from 'fastle';
+                js: `import { readableColor } from 'fastle-ui';
 
 const muestra = document.getElementById('muestra');
 document.getElementById('fondo').addEventListener('input', (e) => {

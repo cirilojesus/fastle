@@ -17,7 +17,7 @@ test('registra todos los componentes', () => {
   }
 });
 
-test('el tema: los colores están en fastle/variables.css', () => {
+test('el tema: los colores están en fastle-ui/variables.css', () => {
   const css = readFileSync(new URL('../dist/variables.css', import.meta.url), 'utf8').toLowerCase();
   assert.match(css, /--fs-primary-100:\s*#4f46e5/);
   assert.match(css, /--fs-secondary-100:\s*#ec4899/);
