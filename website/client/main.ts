@@ -7,6 +7,7 @@ import 'fastle-ui/switch';
 import 'fastle-ui/modal';
 import type { FsModal } from 'fastle-ui/modal';
 import { toggleTheme } from 'fastle-ui/theme';
+import { say } from './lang';
 
 document.addEventListener('click', async (event) => {
     if (!(event.target instanceof Element)) return;
@@ -33,11 +34,11 @@ const openSearch = async () => (await import('./search')).openSearch();
 async function copy(button: HTMLElement) {
     try {
         await navigator.clipboard.writeText(button.closest('.code')!.querySelector('pre')!.innerText);
-        button.textContent = 'Copiado';
+        button.textContent = say('Copiado', 'Copied');
     } catch {
-        button.textContent = 'No se pudo copiar';
+        button.textContent = say('No se pudo copiar', 'Could not copy');
     }
-    setTimeout(() => { button.textContent = 'Copiar'; }, 1500);
+    setTimeout(() => { button.textContent = say('Copiar', 'Copy'); }, 1500);
 }
 
 /** El framework elegido vale para todos los ejemplos y se recuerda. Las pestañas se enseñan con CSS (html[data-fw]) */

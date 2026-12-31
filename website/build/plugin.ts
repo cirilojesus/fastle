@@ -52,7 +52,9 @@ export function site(src: string): Plugin {
 
         generateBundle() {
             const emit = (fileName: string, source: string) => this.emitFile({ type: 'asset', fileName, source });
-            emit('search.json', JSON.stringify(pages.searchIndex(getApi())));
+            for (const [url, entries] of Object.entries(pages.searchFiles(getApi()))) emit(url.slice(1), JSON.stringify(entries()));
+            // Que nunca se publique una página a medio traducir
+            if (pages.missing.size) this.error(`Falta traducir en website/i18n/texts.ts:\n${[...pages.missing].map((text) => JSON.stringify(text)).join('\n')}`);
             emit('sitemap.xml', pages.sitemap());
             emit('robots.txt', 'User-agent: *\nAllow: /\nSitemap: https://fastle-ui.web.app/sitemap.xml\n');
         },
@@ -62,7 +64,7 @@ export function site(src: string): Plugin {
             server.watcher.add(src);
             server.watcher.on('change', async (changed) => {
                 if (inside(src, changed)) api = undefined as unknown as Api;
-                else if (!inside(path.join(root, 'content'), changed) && !inside(path.join(root, 'templates'), changed) && changed !== path.join(root, 'pages.ts')) return;
+                else if (!inside(path.join(root, 'content'), changed) && !inside(path.join(root, 'templates'), changed) && !inside(path.join(root, 'i18n'), changed) && changed !== path.join(root, 'pages.ts')) return;
                 pages = (await runnerImport<Pages>(path.join(root, 'pages.ts'), { root, configFile: false })).module;
                 server.moduleGraph.invalidateAll();
                 server.ws.send({ type: 'full-reload' });
@@ -70,9 +72,10 @@ export function site(src: string): Plugin {
             server.middlewares.use(async (req, res, next) => {
                 try {
                     const url = new URL(req.url ?? '/', 'http://x').pathname;
-                    if (url === '/search.json') {
+                    const search = pages.searchFiles(getApi())[url];
+                    if (search) {
                         res.setHeader('content-type', 'application/json');
-                        return res.end(JSON.stringify(pages.searchIndex(getApi())));
+                        return res.end(JSON.stringify(search()));
                     }
                     if (!pages.paths.includes(url)) return next();
                     res.setHeader('content-type', 'text/html; charset=utf-8');

@@ -3,6 +3,7 @@ import { componentApi, functionDoc, type Api } from './api';
 import { exampleBlock } from './example';
 import { componentOf } from '../build/frameworks';
 import { frameworkTabs } from './tabs';
+import { t } from '../i18n';
 import { code, esc, h2, p, rich } from './html';
 
 export function componentPage(c: ComponentDoc, api: Api) {
@@ -35,7 +36,7 @@ export function componentPage(c: ComponentDoc, api: Api) {
         ${elements.map((element, i) => componentApi(element, api, i > 0)).join('')}
         ${functions.length ? h2('Funciones') + functions.map((f) => functionDoc(f, api)).join('') : ''}
         ${types.length ? `${h2('Tipos')}<p class="chips">${types.map((name) => `<a href="/docs/tipos/#${name}"><code>${name}</code></a>`).join(' ')}</p>` : ''}
-        <nav class="pager" aria-label="Siguiente y anterior">
+        <nav class="pager" aria-label="${t('Siguiente y anterior')}">
             ${prev ? `<a href="/docs/componentes/${prev.slug}/">← ${prev.name}</a>` : '<span></span>'}
             ${next ? `<a href="/docs/componentes/${next.slug}/">${next.name} →</a>` : '<span></span>'}
         </nav>`;

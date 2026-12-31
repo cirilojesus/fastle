@@ -41,6 +41,7 @@ td > code { white-space: nowrap; }
 .top svg { fill: none; }
 .top-button, .top-search { display: inline-flex; align-items: center; justify-content: center; height: 36px; border: 1px solid transparent; border-radius: 8px; background: none; color: var(--fs-text-muted); font: inherit; cursor: pointer; }
 .top-button { width: 36px; padding: 0; }
+.top-lang { font-size: 13px; font-weight: 600; text-decoration: none; }
 .top-button:hover { background: var(--fs-surface-50); color: var(--fs-text); }
 .top-button svg, .top-search svg { width: 20px; height: 20px; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; }
 .top-search { gap: 8px; padding-inline: 10px; min-width: 210px; justify-content: flex-start; border-color: var(--fs-border); font-size: 14px; }
@@ -176,6 +177,12 @@ td .swatch { display: inline-block; width: 18px; height: 18px; border-radius: 5p
 
 .foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 32px; max-width: 1360px; margin: 96px auto 0; padding: 28px 20px 88px; border-top: 1px solid var(--fs-border); font-size: 14px; color: var(--fs-text-muted); }
 .foot a { color: inherit; }
+.family { flex-basis: 100%; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; margin-bottom: 16px; }
+.family p { grid-column: 1 / -1; margin: 0; }
+.family a { display: flex; align-items: center; gap: 12px; padding: 14px; border: 1px solid var(--fs-border); border-radius: 14px; text-decoration: none; }
+.family a:hover { border-color: var(--fs-primary-100); }
+.family img { flex: none; object-fit: contain; }
+.family b { display: block; color: var(--fs-text); font-size: 15px; }
 
 /* ---------- Comentarios y su panel ---------- */
 .fab { position: fixed; right: 20px; bottom: 20px; z-index: 40; display: flex; align-items: center; gap: 8px; height: 48px; padding: 0 18px 0 15px; border: 0; border-radius: 999px; background: var(--fs-primary-100); color: #fff; font: 600 14px var(--fs-font); box-shadow: 0 8px 24px rgb(0 0 0 / .25); cursor: pointer; transition: transform .15s; }

@@ -4,7 +4,8 @@ import 'fastle-ui/select';
 import 'fastle-ui/table';
 import type { FsTable } from 'fastle-ui/table';
 import { showToast } from 'fastle-ui/toast';
-import { deleteComment, errorText, isSignedIn, listComments, markRead, signIn, signOut, TYPES, type SavedComment } from './comments-api';
+import { deleteComment, errorText, isSignedIn, listComments, markRead, signIn, signOut, typeName, type SavedComment } from './comments-api';
+import { pageLang, say } from './lang';
 
 const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
 const login = $<HTMLFormElement>('login');
@@ -85,12 +86,12 @@ function actions(comment: SavedComment) {
         });
         box.append(button);
     };
-    add(comment.read ? 'mail' : 'check', comment.read ? 'Marcar como nuevo' : 'Marcar como leído', 'primary', async () => {
+    add(comment.read ? 'mail' : 'check', comment.read ? say('Marcar como nuevo', 'Mark as new') : say('Marcar como leído', 'Mark as read'), 'primary', async () => {
         await markRead(comment.id, !comment.read);
         comment.read = !comment.read;
     });
-    add('trash', 'Borrar', 'danger', async () => {
-        if (!confirm('¿Borrar este comentario? No se puede deshacer.')) return;
+    add('trash', say('Borrar', 'Delete'), 'danger', async () => {
+        if (!confirm(say('¿Borrar este comentario? No se puede deshacer.', 'Delete this comment? This cannot be undone.'))) return;
         await deleteComment(comment.id);
         comments = comments.filter((c) => c !== comment);
     });
@@ -98,12 +99,12 @@ function actions(comment: SavedComment) {
 }
 
 table.columns = [
-    { key: 'date', title: 'Fecha', width: 150, sortable: true, format: (date: Date) => date.toLocaleString('es', { dateStyle: 'medium', timeStyle: 'short' }) },
-    { key: 'type', title: 'Tipo', width: 90, sortable: true, render: (c: SavedComment) => element('fs-badge', TYPES[c.type as keyof typeof TYPES] ?? c.type, { variant: COLORS[c.type] ?? 'secondary' }) },
-    { key: 'text', title: 'Comentario', flex: 3, minWidth: 260, render: (c: SavedComment) => element('span', c.text, { class: 'admin-text' }) },
-    { key: 'contact', title: 'Correo', flex: 1, minWidth: 170, render: (c: SavedComment) => (c.contact ? element('a', c.contact, { href: `mailto:${encodeURIComponent(c.contact)}` }) : '—') },
-    { key: 'page', title: 'Página', flex: 1, minWidth: 130 },
-    { key: 'actions', title: 'Acciones', width: 110, align: 'right', render: actions },
+    { key: 'date', title: say('Fecha', 'Date'), width: 150, sortable: true, format: (date: Date) => date.toLocaleString(pageLang(), { dateStyle: 'medium', timeStyle: 'short' }) },
+    { key: 'type', title: say('Tipo', 'Type'), width: 90, sortable: true, render: (c: SavedComment) => element('fs-badge', typeName(c.type), { variant: COLORS[c.type] ?? 'secondary' }) },
+    { key: 'text', title: say('Comentario', 'Comment'), flex: 3, minWidth: 260, render: (c: SavedComment) => element('span', c.text, { class: 'admin-text' }) },
+    { key: 'contact', title: say('Correo', 'Email'), flex: 1, minWidth: 170, render: (c: SavedComment) => (c.contact ? element('a', c.contact, { href: `mailto:${encodeURIComponent(c.contact)}` }) : '—') },
+    { key: 'page', title: say('Página', 'Page'), flex: 1, minWidth: 130 },
+    { key: 'actions', title: say('Acciones', 'Actions'), width: 110, align: 'right', render: actions },
 ];
 
 // Con la sesión guardada se entra directamente

@@ -1,8 +1,9 @@
 import 'fastle-ui/input';
 import type { FsInput } from 'fastle-ui/input';
 import type { FsModal } from 'fastle-ui/modal';
+import { home, say } from './lang';
 
-type Entry = { t: string; k: string; u: string; d: string };
+type Entry = { t: string; k: string; u: string; d: string; /** Guías y componentes: salen antes */ top?: boolean };
 
 const plain = (text: string) => text.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
 
@@ -11,15 +12,15 @@ let entries: (Entry & { title: string; all: string })[] = [];
 
 export async function openSearch() {
     if (!modal) {
-        document.body.insertAdjacentHTML('beforeend', `<fs-modal id="search" placement="top" heading="Buscar" animation-type="fade" duration="120">
-            <fs-input class="search-input" placeholder="Un componente, un atributo, una función…" aria-label="Buscar" autofocus></fs-input>
+        document.body.insertAdjacentHTML('beforeend', `<fs-modal id="search" placement="top" heading="${say('Buscar', 'Search')}" animation-type="fade" duration="120">
+            <fs-input class="search-input" placeholder="${say('Un componente, un atributo, una función…', 'A component, an attribute, a function…')}" aria-label="${say('Buscar', 'Search')}" autofocus></fs-input>
             <ul class="search-results"></ul>
         </fs-modal>`);
         modal = document.getElementById('search') as FsModal;
         const input = modal.querySelector<FsInput>('fs-input')!;
         input.addEventListener('input', () => show(input.value));
         modal.addEventListener('keydown', move);
-        const response = await fetch('/search.json');
+        const response = await fetch(`${home()}search.json`);
         entries = ((await response.json()) as Entry[]).map((entry) => ({ ...entry, title: plain(entry.t), all: plain(`${entry.t} ${entry.k} ${entry.d}`) }));
         show('');
     }
@@ -32,11 +33,11 @@ function show(query: string) {
     const score = (entry: (typeof entries)[number]) => {
         if (!words.every((word) => entry.all.includes(word))) return 0;
         const text = words.join(' ');
-        return (entry.title === text ? 8 : entry.title.startsWith(text) ? 4 : entry.title.includes(text) ? 2 : 1) + (entry.k === 'Componente' || entry.k === 'Guía' ? 1.5 : 0);
+        return (entry.title === text ? 8 : entry.title.startsWith(text) ? 4 : entry.title.includes(text) ? 2 : 1) + (entry.top ? 1.5 : 0);
     };
     const found = words.length
         ? entries.map((entry) => ({ entry, points: score(entry) })).filter(({ points }) => points).sort((a, b) => b.points - a.points).slice(0, 12).map(({ entry }) => entry)
-        : entries.filter((entry) => entry.k === 'Guía');
+        : entries.filter((entry) => entry.u.startsWith(`${home()}docs/`) && entry.top && !/\/docs\/component/.test(entry.u));
     const list = modal!.querySelector('.search-results')!;
     list.replaceChildren(...found.map((entry) => {
         const item = document.createElement('li');
@@ -46,7 +47,7 @@ function show(query: string) {
         item.append(link);
         return item;
     }));
-    if (!found.length) list.innerHTML = '<li class="search-empty">No hay nada con ese nombre. Prueba con otra palabra.</li>';
+    if (!found.length) list.innerHTML = `<li class="search-empty">${say('No hay nada con ese nombre. Prueba con otra palabra.', 'Nothing with that name. Try another word.')}</li>`;
 }
 
 /** Flechas para moverse por los resultados; Enter en el campo abre el primero */

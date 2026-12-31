@@ -1,12 +1,12 @@
 import { MESSAGES } from '../../src/utils/form-rules';
+import { lang, t } from '../i18n';
 import { frameworkTabs } from '../templates/tabs';
 /// <reference types="vite/client" />
 import variablesCss from '../../src/utils/variables.css?raw';
 import { BREAKPOINTS } from '../../src/utils/breakpoints';
 import { exampleBlock } from '../templates/example';
 import { baseFunctions, eventDoc, functionDoc, publicFunctions, sentence, tagLink, typeDoc, type Api } from '../templates/api';
-import { code, h2, list, p, rich, table } from '../templates/html';
-import { pageOfTag } from './index';
+import { code, codeBlock, h2, list, p, rich, table } from '../templates/html';
 import { installTabs } from './install';
 import { GUIDE_EXAMPLES } from './index';
 
@@ -32,7 +32,7 @@ const names = (text: string) => text.split(' ').map((c) => `<code>${c}</code>`).
 const classes = (rows: [names: string, text: string][]) => table(['Clase', 'Qué hace'], rows.map(([a, b]) => [names(a), rich(b)]));
 const variables = (rows: string[][], colors = false) => table(['Variable', 'Valor', 'Para qué'], rows.map(([name, text]) => {
     const [, light, dark] = VALUES[name].match(/^light-dark\((#\w+), (#\w+)\)$/) ?? [];
-    const value = !light || light === dark ? `<code style="white-space:normal">${light ?? VALUES[name]}</code>` : `<code>${light}</code> claro<br><code>${dark}</code> oscuro`;
+    const value = !light || light === dark ? `<code style="white-space:normal">${light ?? VALUES[name]}</code>` : `<code>${light}</code> ${t('claro')}<br><code>${dark}</code> ${t('oscuro')}`;
     return [`${colors ? `${swatch(`var(--fs-${name})`)} ` : ''}<code>--fs-${name}</code>`, value, rich(text)];
 }));
 
@@ -94,10 +94,10 @@ const COMPONENT_TEXTS = [...new Map(Object.values(SOURCES).flatMap((source) => P
 const textsToCopy = () => `initTranslate({
   fr: {
     fastle: {
-${COMPONENT_TEXTS.map(([en, es]) => `      ${/^[A-Za-z]+$/.test(en) ? en : `'${en}'`}: '${es}',`).join('\n')}
+${COMPONENT_TEXTS.map(([en, es]) => `      ${/^[A-Za-z]+$/.test(en) ? en : `'${en}'`}: '${lang() === 'es' ? es : en}',`).join('\n')}
 
-      // Los avisos de los formularios van por el nombre de su regla
-${Object.entries(MESSAGES.es).map(([rule, text]) => `      ${rule}: '${text}',`).join('\n')}
+      // ${t('Los avisos de los formularios van por el nombre de su regla')}
+${Object.entries(MESSAGES[lang()]).map(([rule, text]) => `      ${rule}: '${text}',`).join('\n')}
     },
   },
 });`;
@@ -131,7 +131,7 @@ export const GUIDES: Guide[] = [
                 'El texto va entre las etiquetas. Las listas de datos, en una propiedad de JavaScript.',
                 'Lo que se abre, se abre con el atributo `open`.',
             ]),
-            `<p>Sigue con la <a href="/docs/instalacion/">instalación</a> o mira la <a href="/galeria/">galería</a>.</p>`,
+            `<p>${t('Sigue con la <a href="/docs/instalacion/">instalación</a> o mira la <a href="/galeria/">galería</a>.')}</p>`,
         ].join(''),
     },
     {
@@ -184,7 +184,7 @@ export const GUIDES: Guide[] = [
             p('Con un nombre nuevo tienes un `color-scheme` nuevo:'),
             code('js', "import { setColors } from 'fastle-ui';\n\nsetColors({ marca: '#F97316' });\n\n// <fs-button color-scheme=\"marca\">\n// <div class=\"bg-marca-50 color-marca border-marca-2\">"),
             p('Si el color es claro, el texto de encima se pone oscuro solo. Para elegirlo tú: `setColors({ \'marca-on\': \'#000\' })`.'),
-            '<p>En <a href="/docs/variables/">Variables CSS</a> están los fondos, el redondeo, las sombras y la letra.</p>',
+            `<p>${t('En <a href="/docs/variables/">Variables CSS</a> están los fondos, el redondeo, las sombras y la letra.')}</p>`,
         ].join(''),
     },
     {
@@ -202,7 +202,7 @@ export const GUIDES: Guide[] = [
             h2('Colores'),
             p('Cambia el `-100` en `:root` y los tonos `-50` (suave) y `-200` (oscuro) se calculan solos.'),
             variables(COLORS.map((c) => [`${c}-100`, COLOR_USE[c]]), true),
-            '<p>Hay once colores más en <a href="/docs/tema/#los-colores">Tema</a>.</p>',
+            `<p>${t('Hay once colores más en <a href="/docs/tema/#los-colores">Tema</a>.')}</p>`,
             p('El texto encima de un color es blanco. Para cambiarlo en uno solo, usa su `-on`: `--fs-primary-on: #000`.'),
             h2('Fondos, texto y bordes'),
             variables([
@@ -212,7 +212,7 @@ export const GUIDES: Guide[] = [
             ], true),
             h2('Colores de cada zona'),
             p('Para cambiar solo los campos, las tarjetas o los menús, sin tocar el resto.'),
-            table(['Variable', 'Si no la pones', 'Para qué'], PIECES.map(([name, uses, text]) => [`<code>--fs-${name}</code>`, uses.startsWith('--') ? `<code>${uses}</code>` : uses, rich(text)])),
+            table(['Variable', 'Si no la pones', 'Para qué'], PIECES.map(([name, uses, text]) => [`<code>--fs-${name}</code>`, uses.startsWith('--') ? `<code>${uses}</code>` : t(uses), rich(text)])),
             code('css', ':root {\n    --fs-field-bg: #F1F5F9;\n    --fs-field-border: transparent;\n    --fs-overlay: rgb(15 23 42 / .7);\n    --fs-focus: #0EA5E955;\n}'),
             h2('Forma, letra y movimiento'),
             variables([
@@ -252,7 +252,7 @@ export const GUIDES: Guide[] = [
                 ['color-text color-muted color-text-subtle color-contrast', 'Los textos del tema. `color-muted` es el texto secundario; el gris claro es `color-muted-100`'],
             ]),
             h2('Bordes, redondeo y sombra'),
-            table(['Paso', 'Redondeo', '', 'Sombra', ''], [0, 1, 2, 3, 4, 5, 6].map((n) => [`${n}`, `<code>rounded-${n}</code>`, `<span class="block w-fit px-6 py-3 bg-primary-50 rounded-${n}">${n * 4} px</span>`, `<code>shadow-${n}</code>`, `<span class="block w-fit px-6 py-3 bg-surface rounded shadow-${n}">Hola</span>`])),
+            table(['Paso', 'Redondeo', '', 'Sombra', ''], [0, 1, 2, 3, 4, 5, 6].map((n) => [`${n}`, `<code>rounded-${n}</code>`, `<span class="block w-fit px-6 py-3 bg-primary-50 rounded-${n}">${n * 4} px</span>`, `<code>shadow-${n}</code>`, `<span class="block w-fit px-6 py-3 bg-surface rounded shadow-${n}">${t('Hola')}</span>`])),
             classes([
                 ['border-COLOR-N', 'Grosor y color a la vez: `border-primary-1`, `border-secondary-6`'],
                 ['border border-N', 'Borde gris de 1 px, o de N px'], ['border-top-N border-right-N border-bottom-N border-left-N border-x-N border-y-N', 'Solo en esos lados. Con 0 se quita'],
@@ -262,7 +262,7 @@ export const GUIDES: Guide[] = [
                 ['shadow', 'La sombra de lo que flota'],
             ]),
             h2('Texto'),
-            table(['Clase', 'Tamaño', ''], ([['xs', 12], ['sm', 14], ['md', 16], ['lg', 20], ['xl', 28], ['xxl', 40]] as const).map(([c, px]) => [`<code>text-${c}</code>`, `${px} px`, `<span class="text-${c}">Hola</span>`])),
+            table(['Clase', 'Tamaño', ''], ([['xs', 12], ['sm', 14], ['md', 16], ['lg', 20], ['xl', 28], ['xxl', 40]] as const).map(([c, px]) => [`<code>text-${c}</code>`, `${px} px`, `<span class="text-${c}">${t('Hola')}</span>`])),
             classes([
                 ['fs-12 fs-18 fs-32', 'El tamaño en píxeles: 10 a 16, 18, 20, 22, 24, 28, 32, 36, 40, 48, 56 y 64'], ['fw-100 fw-500 fw-900', 'El grosor, de 100 en 100. `bold` es `fw-700`'],
                 ['h1 h2 h3 h4 h5 h6 overline', 'Aspecto de título, en cualquier etiqueta'],
@@ -297,14 +297,14 @@ export const GUIDES: Guide[] = [
             h2('Media queries'),
             p('Con un corte delante, la clase solo vale desde ese ancho: `md-flex`, `lg-p-6`. Escribe primero el móvil y luego lo que cambia:'),
             code('html', '<!-- 1 columna en el móvil, 2 en tableta y 4 en escritorio -->\n<div class="grid cols-1 md-cols-2 lg-cols-4 gap-4">…</div>\n\n<!-- Solo se ve en pantallas anchas -->\n<nav class="hidden lg-block">…</nav>'),
-            table(['Delante', 'Desde', 'Pantalla'], [['sm-', 'sm', 'Móvil grande'], ['md-', 'md', 'Tableta'], ['lg-', 'lg', 'Escritorio'], ['xl-', 'xl', 'Pantalla grande']].map(([a, b, c]) => [`<code>${a}</code>`, `${BREAKPOINTS[b as keyof typeof BREAKPOINTS]} px`, c])),
+            table(['Delante', 'Desde', 'Pantalla'], [['sm-', 'sm', 'Móvil grande'], ['md-', 'md', 'Tableta'], ['lg-', 'lg', 'Escritorio'], ['xl-', 'xl', 'Pantalla grande']].map(([a, b, c]) => [`<code>${a}</code>`, `${BREAKPOINTS[b as keyof typeof BREAKPOINTS]} px`, t(c)])),
             p('Lo tienen las de espacio, mostrar, `flex` y `grid`, ancho y alto, `text-*` y posición. En JavaScript están `isBreakpoint` y `onBreakpointChange`, y en tu CSS, `@media`:'),
-            table(['Corte', 'Desde', '@media'], Object.entries(BREAKPOINTS).map(([name, px]) => [`<code>${name}</code>`, `${px} px`, px ? `<code>(min-width: ${px}px)</code>` : 'Sin media query'])),
+            table(['Corte', 'Desde', '@media'], Object.entries(BREAKPOINTS).map(([name, px]) => [`<code>${name}</code>`, `${px} px`, px ? `<code>(min-width: ${px}px)</code>` : t('Sin media query')])),
             h2('Tamaños de los componentes'),
             p('Sin nada es el mediano; `-sm`, `-lg` y `-xl` lo cambian: `btn-sm`, `field-lg`. En el componente es `size="sm"`.'),
             table(['Tamaño', 'Clase', 'Alto del campo', 'Alto del botón', 'Letra', ''], ([
                 ['Pequeño', '-sm', 32, 29, 12], ['Mediano', '', 40, 40, 14], ['Grande', '-lg', 48, 50, 16], ['Enorme', '-xl', 56, 61, 18],
-            ] as const).map(([name, size, field, button, font]) => [name, size ? `<code>${size}</code>` : '—', `${field} px`, `${button} px`, `${font} px`, `<span class="btn${size && ` btn${size}`}">Botón</span>`])),
+            ] as const).map(([name, size, field, button, font]) => [t(name), size ? `<code>${size}</code>` : '—', `${field} px`, `${button} px`, `${font} px`, `<span class="btn${size && ` btn${size}`}">${t('Botón')}</span>`])),
             p('Las etiquetas, las barras de progreso y las tablas solo tienen `-sm` y `-lg`. Las tarjetas, `-sm`.'),
             h2('fastle.js'),
             p('Las clases funcionan solas. Con este script, que es opcional, hacen lo mismo que los componentes:'),
@@ -415,9 +415,9 @@ export class Home {
             h2('De dónde se importan'),
             p('Son las mismas funciones en todas partes. Puedes mezclarlas.'),
             table(['Desde', 'Qué trae', 'Cuándo'], [
-                ["<code>'fastle-ui/i18n'</code>", rich('`initTranslate`, `t`, `getLang`, `setLang`, `setLanguages` y `onLangChange`'), 'En cualquier archivo. No carga componentes'],
-                ["<code>'fastle-ui'</code>", 'Lo mismo', 'Si ya importas la librería entera'],
-                ["<code>'fastle-ui/vue'</code> <code>'fastle-ui/svelte'</code> <code>'fastle-ui/angular'</code>", rich('Lo mismo, menos `onLangChange`'), 'Junto a los componentes'],
+                ["<code>'fastle-ui/i18n'</code>", rich('`initTranslate`, `t`, `getLang`, `setLang`, `setLanguages` y `onLangChange`'), t('En cualquier archivo. No carga componentes')],
+                ["<code>'fastle-ui'</code>", t('Lo mismo'), t('Si ya importas la librería entera')],
+                ["<code>'fastle-ui/vue'</code> <code>'fastle-ui/svelte'</code> <code>'fastle-ui/angular'</code>", rich('Lo mismo, menos `onLangChange`'), t('Junto a los componentes')],
                 ["<code>'fastle-ui/react'</code>", rich('`useTranslate`, `initTranslate`, `setLang` y `setLanguages`'), rich('En React, `t` y `getLang` salen de `useTranslate()`')],
             ]),
             p('En React, usa `t` de `fastle-ui/i18n` solo fuera del JSX, por ejemplo en un `onClick`. Dentro del JSX no se actualizaría:'),
@@ -438,7 +438,7 @@ const guardar = () => showToast(t('home.title')); // bien: se lee al pulsar`),
   },
 });`),
             p('Aquí están todos para copiar. Cambia solo el texto de la derecha, sin tocar lo que va entre `{{ }}`:'),
-            `<details class="collapse"><summary class="collapse-title">Ver los ${COMPONENT_TEXTS.length + Object.keys(MESSAGES.es).length} textos</summary><div class="collapse-content">${code('js', textsToCopy(), 'textos.js')}</div></details>`,
+            `<details class="collapse"><summary class="collapse-title">${t('Ver los {{n}} textos', { n: COMPONENT_TEXTS.length + Object.keys(MESSAGES.es).length })}</summary><div class="collapse-content">${codeBlock('js', textsToCopy(), lang() === 'es' ? 'textos.js' : 'texts.js')}</div></details>`,
         ].join(''),
     },
     {
@@ -464,7 +464,7 @@ const guardar = () => showToast(t('home.title')); // bien: se lee al pulsar`),
   const res = await api.crear(e.detail.values);
   if (res.errores) alta.setErrors(res.errores); // { email: 'Ese correo ya existe' }
 });`),
-            `<p>Hay ejemplos funcionando en la <a href="${pageOfTag('fs-form')}">página de Form</a>.</p>`,
+            `<p>${t('Hay ejemplos funcionando en la <a href="/docs/componentes/form/">página de Form</a>.')}</p>`,
             h2('Las reglas'),
             table(['Regla', 'Qué pide'], Object.entries(RULES).map(([name, what]) => [`<code>${name}</code>`, rich(what)])),
         ].join(''),

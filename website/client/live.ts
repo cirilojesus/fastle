@@ -1,6 +1,7 @@
 // Los ejemplos en vivo: carga toda la librería y ejecuta el JavaScript de cada uno
 import 'fastle-ui';
 import examples from 'virtual:examples';
+import { say } from './lang';
 
 /** Un `document` que busca solo dentro del ejemplo: dos ejemplos de la misma página pueden repetir un id */
 const scoped = (root: HTMLElement) => new Proxy(document, {
@@ -19,7 +20,7 @@ async function run(root: HTMLElement, loading = load(root)) {
         await (await loading).default(scoped(root));
     } catch (error) {
         console.error(`Ejemplo ${root.dataset.example}:`, error);
-        root.insertAdjacentHTML('beforeend', '<div class="alert alert-danger alert-subtle"><div class="alert-text">Este ejemplo no se ha podido cargar. Recarga la página para probar otra vez.</div></div>');
+        root.insertAdjacentHTML('beforeend', `<div class="alert alert-danger alert-subtle"><div class="alert-text">${say('Este ejemplo no se ha podido cargar. Recarga la página para probar otra vez.', 'This example could not be loaded. Reload the page to try again.')}</div></div>`);
     }
 }
 
@@ -44,7 +45,7 @@ async function pdf() {
     registerPdfJs(pdfjs, worker.default);
 }
 
-if (document.querySelector('fs-pdf-viewer, [data-example^="pdf-viewer"]')) {
+if (document.querySelector('fs-pdf-viewer, [data-example*="/pdf-viewer"]')) {
     // El visor de PDF pesa: la página se pinta sin esperarlo
     pdf().finally(() => roots.forEach((root) => run(root)));
 } else {

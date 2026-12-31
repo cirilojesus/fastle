@@ -1,3 +1,4 @@
+import { t } from '../i18n';
 import { code, p } from '../templates/html';
 import { frameworkTabs } from '../templates/tabs';
 
@@ -17,7 +18,7 @@ export const installTabs = () => frameworkTabs([
         code('html', '<link rel="stylesheet" href="fastle.css">\n<script src="fastle.js" defer></script>', 'index.html'),
         p('Con Vite o parecido:'),
         code('js', "import 'fastle-ui/fastle.css';\nimport 'fastle-ui/fastle.js';  // opcional\nimport 'fastle-ui/icons.css'; // solo si usas iconos, con npm i youricons-css: <i class=\"yi yi-heart\"></i>", 'main.js'),
-        '<p>Qué añade el script está en <a href="/docs/clases/#fastle-js">Clases CSS</a>.</p>',
+        `<p>${t('Qué añade el script está en <a href="/docs/clases/#fastle-js">Clases CSS</a>.')}</p>`,
     ].join('') },
     { id: 'react', label: 'React', content: [
         code('bash', 'npm i fastle-ui', 'Terminal'),

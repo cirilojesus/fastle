@@ -7,6 +7,7 @@
 // - x.prop = valor y Object.assign(x, { … }) → propiedades en la plantilla (prop={valor} / :prop / [prop])
 // - las constantes y funciones → al módulo o al componente; lo demás → al montar (useEffect, onMounted, afterNextRender, onMount)
 // Lo que no sigue las reglas lanza un error al compilar la web, para que nunca se enseñe un ejemplo mal traducido.
+import { t } from '../i18n';
 import { Parser } from 'acorn';
 import { parseFragment } from 'parse5';
 
@@ -804,13 +805,13 @@ function svelte(a: Analysis, name: string, meta: TagMeta): FwCode {
 /** Nombre de componente a partir del título del ejemplo */
 export function componentName(title: string) {
     const n = title.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-zA-Z0-9]+/g, ' ').trim().split(' ').map(cap).join('');
-    return /^[A-Z]/.test(n) ? n : 'Ejemplo' + n;
+    return /^[A-Z]/.test(n) ? n : t('Ejemplo') + n;
 }
 
 /** Las cuatro versiones de un ejemplo. meta: la clase de cada etiqueta (fs-table → FsTable) y sus atributos delicados */
 export function toFrameworks(ex: FwSource, name: string, meta: TagMeta): Record<Fw, FwCode> {
     const a = () => new Analysis(ex.html, ex.js ?? '');
-    if (components(a()).includes(name)) name = 'Mi' + name;
+    if (components(a()).includes(name)) name = t('Mi') + name;
     const gen: Record<Fw, () => FwCode> = {
         react: () => react(a(), name, meta),
         vue: () => vue(a(), name, meta),

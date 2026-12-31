@@ -1,8 +1,9 @@
+import { t } from '../i18n';
 import { h2, list, p } from './html';
 
 /** Qué se guarda al enviar un comentario */
 export const privacyPage = () => `<div class="wide privacy">
-    <header class="head"><h1>Privacidad</h1><p class="lead">Esta web solo guarda lo que nos envías en un comentario.</p></header>
+    <header class="head"><h1>${t('Privacidad')}</h1><p class="lead">${t('Esta web solo guarda lo que nos envías en un comentario.')}</p></header>
     ${h2('Qué guardamos')}
     ${list(['El tipo de comentario y el texto que escribes.', 'Tu correo, solo si lo pones.', 'La página desde la que lo envías y la fecha.'])}
     ${h2('Para qué')}

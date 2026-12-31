@@ -1,5 +1,6 @@
 import { pageOfTag } from '../content';
-import { esc, rich, slugify, table } from './html';
+import { t, tCode } from '../i18n';
+import { esc, rich, richText, slugify, table } from './html';
 
 export type Named = { names: string[]; doc: string; from?: string };
 export type ApiComponent = {
@@ -45,7 +46,7 @@ const METHODS: Record<string, string> = {
 };
 /** Las frases empiezan en mayúscula; los valores (sm, solid, "false"…) se quedan como son */
 const VALUE = /^(?!abierto|activo|desactivado|rango|progreso|redondeo|suelto|rejilla)(?:[\w-]+(?:,| \(|:| ·| o | \/| por defecto|$)|detail\b|sm\b|id\b)/;
-export const sentence = (text: string) => rich(VALUE.test(text) ? text : text.replace(/^[a-záéíóú]/, (letter) => letter.toUpperCase()));
+export const sentence = (text: string) => richText(VALUE.test(text) ? t(text) : t(text).replace(/^[a-záéíóú]/, (letter) => letter.toUpperCase()));
 /** Un valor simple: con el atributo ya está explicado */
 const SIMPLE = /^(?:string|number|boolean|'[^']*'|null|undefined| \| )+$/;
 const dashed = (text: string) => text.replace(/[A-Z]/g, (letter) => `-${letter.toLowerCase()}`);
@@ -59,18 +60,18 @@ function attrRows(attrs: Named[]) {
         if (doc) return [[names.map(name).join(' '), sentence(doc)]];
         const native = names.filter((n) => !has(COMMON, n));
         return [
-            ...names.filter((n) => has(COMMON, n)).map((n) => [name(n), COMMON[n]]),
-            ...(native.length ? [[native.map(name).join(' '), 'Igual que en un <code>&lt;input&gt;</code>']] : []),
+            ...names.filter((n) => has(COMMON, n)).map((n) => [name(n), t(COMMON[n])]),
+            ...(native.length ? [[native.map(name).join(' '), rich('Igual que en un <input>')]] : []),
         ];
     });
 }
 
 /** Los tipos de la librería que salen en un texto enlazan a su página */
-const typeText = (text: string, api: Api) => `<code class="type">${esc(text).replace(/\b[A-Z]\w+/g, (word) =>
+const typeText = (text: string, api: Api) => `<code class="type">${esc(tCode(text)).replace(/\b[A-Z]\w+/g, (word) =>
     (api.types[word] ? `<a href="/docs/tipos/#${word}">${word}</a>` : word))}</code>`;
 
 export function componentApi(c: ApiComponent, api: Api, showDoc: boolean) {
-    const block = (title: string, hint: string, content: string) => `<h4 id="${c.tag}-${slugify(title)}">${title}${hint ? ` <small>${hint}</small>` : ''}</h4>${content}`;
+    const block = (title: string, hint: string, content: string) => `<h4 id="${c.tag}-${slugify(t(title))}">${t(title)}${hint ? ` <small>${t(hint)}</small>` : ''}</h4>${content}`;
     const own = ({ from }: { from?: string }) => !from || !INHERITED.includes(from);
     const attributes = new Set(c.attrs.flatMap((a) => a.names));
     // Las que son iguales que su atributo ya están explicadas arriba: solo se nombran
@@ -84,14 +85,14 @@ export function componentApi(c: ApiComponent, api: Api, showDoc: boolean) {
         ${c.notes.map((note) => `<p>${rich(note)}</p>`).join('')}
         ${block('Atributos', '', table(['Atributo', 'Qué hace'], [
             ...attrRows(c.attrs),
-            ...(showDoc ? [] : [[['box', ...parts].map((part) => name(`_${part}`)).join(' '), 'Estilos para cada parte de dentro: <code>_box="padding: 20; color: red"</code>']]),
-            ...(!showDoc && c.parts.includes('icon') ? [[name('_icon'), 'Los iconos de dentro: <code>_icon="color: red, size: 24, variant: solid"</code>']] : []),
+            ...(showDoc ? [] : [[['box', ...parts].map((part) => name(`_${part}`)).join(' '), rich('Estilos para cada parte de dentro: `_box="padding: 20; color: red"`')]]),
+            ...(!showDoc && c.parts.includes('icon') ? [[name('_icon'), rich('Los iconos de dentro: `_icon="color: red, size: 24, variant: solid"`')]] : []),
         ]))}
-        ${same.length ? `<p>También son propiedades en JavaScript: ${same.map((x) => name(x.name)).join(' ')}</p>` : ''}
+        ${same.length ? `<p>${t('También son propiedades en JavaScript:')} ${same.map((x) => name(x.name)).join(' ')}</p>` : ''}
         ${c.events.length ? block('Eventos', '', table(['Evento', 'Cuándo se lanza'], c.events.map((e) => [name(e.name), sentence(e.doc || EVENTS[e.name] || '')]))) : ''}
-        ${c.slots.length ? block('Slots', '', table(['Slot', 'Qué va'], c.slots.map((s) => [s.names[0] ? s.names.map((n) => name(n)).join(' ') : 'Sin nombre', sentence(s.doc)]))) : ''}
+        ${c.slots.length ? block('Slots', '', table(['Slot', 'Qué va'], c.slots.map((s) => [s.names[0] ? s.names.map((n) => name(n)).join(' ') : t('Sin nombre'), sentence(s.doc)]))) : ''}
         ${props.length ? block('Propiedades', 'desde JavaScript', table(['Propiedad', 'Tipo', 'Qué es'],
-            props.map((x) => [name(x.name) + (x.readonly ? '<small>solo lectura</small>' : ''), typeText(x.type, api), sentence(x.doc || COMMON[x.name] || '')]))) : ''}
+            props.map((x) => [name(x.name) + (x.readonly ? `<small>${t('solo lectura')}</small>` : ''), typeText(x.type, api), sentence(x.doc || COMMON[x.name] || '')]))) : ''}
         ${methods.length ? block('Métodos', '', table(['Método', 'Qué hace'],
             methods.map((m) => [m.signatures.map((s) => typeText(s, api)).join('<br>'), sentence(m.doc || METHODS[m.name] || '')]))) : ''}
     </section>`;
@@ -108,15 +109,15 @@ export const functionDoc = (f: ApiFunction, api: Api) => `<section class="api" i
     <h3><code>${esc(f.name)}</code></h3>
     <p>${f.signatures.map((s) => typeText(s, api)).join('<br>')}</p>
     ${f.doc ? `<p>${rich(f.doc)}</p>` : ''}
-    ${f.examples.map((e) => `<pre class="mini"><code>${esc(e)}</code></pre>`).join('')}
+    ${f.examples.map((e) => `<pre class="mini"><code>${esc(tCode(e))}</code></pre>`).join('')}
 </section>`;
 
-export const typeDoc = (t: ApiType, api: Api) => `<section class="api" id="${t.name}">
-    <h3><code>${esc(t.name)}${t.typeParams.length ? `&lt;${t.typeParams.join(', ')}&gt;` : ''}</code></h3>
-    ${t.doc ? `<p>${rich(t.doc)}</p>` : ''}
-    ${t.extends.length ? `<p>Incluye ${t.extends.map((e) => typeText(e, api)).join(', ')}</p>` : ''}
-    ${t.alias && t.alias !== 'class' ? `<p>${typeText(t.alias, api)}</p>` : ''}
-    ${t.members.length ? table(['Campo', 'Tipo', 'Qué es'], t.members.map((m) => [name(m.name) + (m.optional ? '' : '<small>obligatorio</small>'), typeText(m.type, api), rich(m.doc)])) : ''}
+export const typeDoc = (type: ApiType, api: Api) => `<section class="api" id="${type.name}">
+    <h3><code>${esc(type.name)}${type.typeParams.length ? `&lt;${type.typeParams.join(', ')}&gt;` : ''}</code></h3>
+    ${type.doc ? `<p>${rich(type.doc)}</p>` : ''}
+    ${type.extends.length ? `<p>${t('Incluye')} ${type.extends.map((e) => typeText(e, api)).join(', ')}</p>` : ''}
+    ${type.alias && type.alias !== 'class' ? `<p>${typeText(type.alias, api)}</p>` : ''}
+    ${type.members.length ? table(['Campo', 'Tipo', 'Qué es'], type.members.map((m) => [name(m.name) + (m.optional ? '' : `<small>${t('obligatorio')}</small>`), typeText(m.type, api), rich(m.doc)])) : ''}
 </section>`;
 
 export const tagLink = (tag: string) => `<a href="${pageOfTag(tag) ?? '#'}"><code>&lt;${tag}&gt;</code></a>`;

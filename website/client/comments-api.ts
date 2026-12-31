@@ -1,18 +1,22 @@
 // Los comentarios de la web y su panel (/admin/). Habla con Firebase por su API web, sin descargar su SDK.
 // La clave es pública: lo que protege los datos son las reglas, en website/firebase/firestore.rules de Fastle.
-// Este archivo es igual en las webs de Fastle y easynat; solo cambia SITE.
+// En easynat hay una copia; aquí cambian SITE y los textos, que van en los dos idiomas.
+import { say } from './lang.ts';
+
 const SITE = 'fastle';
 const KEY = 'AIzaSyAOeeUGJPMLxqoDYDIz1SQA82ROJ_9XYjM';
 const DATABASE = 'projects/easynat/databases/(default)/documents';
 const STORE = `https://firestore.googleapis.com/v1/${DATABASE}`;
 
-export const TYPES = { idea: 'Idea', error: 'Error', duda: 'Duda', otro: 'Otro' };
+export const TYPES = { idea: ['Idea', 'Idea'], error: ['Error', 'Bug'], duda: ['Duda', 'Question'], otro: ['Otro', 'Other'] } as const;
+/** El nombre de un tipo de comentario */
+export const typeName = (type: string) => (Object.hasOwn(TYPES, type) ? say(...(TYPES[type as keyof typeof TYPES] as readonly [string, string])) : type);
 export type NewComment = { type: string; text: string; contact: string };
 export type SavedComment = NewComment & { id: string; page: string; date: Date; read: boolean };
 
 /** Un error con un mensaje que se puede enseñar */
 export class CommentError extends Error {}
-export const errorText = (error: unknown) => (error instanceof CommentError ? error.message : 'Sin conexión. Prueba otra vez.');
+export const errorText = (error: unknown) => (error instanceof CommentError ? error.message : say('Sin conexión. Prueba otra vez.', 'No connection. Try again.'));
 
 async function api(url: string, { method, body, token }: { method?: string; body?: object; token?: string } = {}) {
     const response = await fetch(url, {
@@ -40,7 +44,7 @@ async function resume() {
     const { ok, status, data } = await api(`https://securetoken.googleapis.com/v1/token?key=${KEY}`, { body: { grant_type: 'refresh_token', refresh_token: saved } });
     if (ok) return remember(data.id_token, data.refresh_token);
     // Solo se olvida si ya no vale, no por un fallo pasajero
-    if (status !== 400) throw new CommentError('No se pudo conectar. Prueba más tarde.');
+    if (status !== 400) throw new CommentError(say('No se pudo conectar. Prueba más tarde.', 'Could not connect. Try later.'));
     signOut();
     return undefined;
 }
@@ -53,7 +57,7 @@ const DAY_LIMIT = 300; // el mismo que en las reglas
 /** No hace falta ninguna cuenta. Las reglas ponen el máximo diario; la pausa de 30 segundos es de este navegador */
 export async function sendComment(comment: NewComment) {
     const wait = Math.ceil((Number(localStorage.getItem(LAST)) + 30_000 - Date.now()) / 1000);
-    if (wait > 0) throw new CommentError(`Espera ${wait} segundos antes de enviar otro comentario.`);
+    if (wait > 0) throw new CommentError(say(`Espera ${wait} segundos antes de enviar otro comentario.`, `Wait ${wait} seconds before sending another comment.`));
 
     const day = Math.floor(Date.now() / 86_400_000);
     const texts = Object.entries({ ...comment, site: SITE, page: location.pathname.slice(0, 200) });
@@ -63,7 +67,7 @@ export async function sendComment(comment: NewComment) {
         const counter = await api(`${STORE}/limits/${day}`);
         if (!counter.ok && counter.status !== 404) break;
         const n = Number(counter.data.fields?.n.integerValue ?? 0) + 1;
-        if (n > DAY_LIMIT) throw new CommentError('Hoy hemos recibido demasiados comentarios. Prueba mañana.');
+        if (n > DAY_LIMIT) throw new CommentError(say('Hoy hemos recibido demasiados comentarios. Prueba mañana.', 'We have received too many comments today. Try tomorrow.'));
         const { ok } = await api(`${STORE}:commit`, {
             body: {
                 writes: [
@@ -80,7 +84,7 @@ export async function sendComment(comment: NewComment) {
             return;
         }
     }
-    throw new CommentError('No se pudo enviar. Prueba más tarde.');
+    throw new CommentError(say('No se pudo enviar. Prueba más tarde.', 'Could not send it. Try later.'));
 }
 
 // ---------- Panel ----------
@@ -89,8 +93,8 @@ export async function signIn(email: string, password: string) {
     const { ok, data } = await api(`https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key=${KEY}`, { body: { email, password, returnSecureToken: true } });
     if (ok) return void remember(data.idToken, data.refreshToken);
     const code = String(data.error?.message ?? '');
-    if (code.startsWith('TOO_MANY')) throw new CommentError('Demasiados intentos. Espera un poco.');
-    throw new CommentError(/INVALID|NOT_FOUND/.test(code) ? 'Correo o contraseña incorrectos.' : 'No se pudo entrar. Prueba más tarde.');
+    if (code.startsWith('TOO_MANY')) throw new CommentError(say('Demasiados intentos. Espera un poco.', 'Too many attempts. Wait a moment.'));
+    throw new CommentError(/INVALID|NOT_FOUND/.test(code) ? say('Correo o contraseña incorrectos.', 'Wrong email or password.') : say('No se pudo entrar. Prueba más tarde.', 'Could not sign in. Try later.'));
 }
 export function signOut() {
     session = undefined;
@@ -100,9 +104,9 @@ export const isSignedIn = async () => Boolean(await resume());
 
 async function manage(url: string, options: { method?: string; body?: object } = {}) {
     const admin = await resume();
-    if (!admin) throw new CommentError('La sesión ha caducado. Vuelve a entrar.');
+    if (!admin) throw new CommentError(say('La sesión ha caducado. Vuelve a entrar.', 'Your session has expired. Sign in again.'));
     const { ok, status, data } = await api(url, { ...options, token: admin.token });
-    if (!ok) throw new CommentError(status === 403 ? 'Esta cuenta no tiene permiso para ver los comentarios.' : 'No se pudo completar. Prueba más tarde.');
+    if (!ok) throw new CommentError(status === 403 ? say('Esta cuenta no tiene permiso para ver los comentarios.', 'This account is not allowed to see the comments.') : say('No se pudo completar. Prueba más tarde.', 'Could not complete it. Try later.'));
     return data;
 }
 
